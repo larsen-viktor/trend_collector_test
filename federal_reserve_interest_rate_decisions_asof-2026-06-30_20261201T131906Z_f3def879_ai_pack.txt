@@ -1,0 +1,368 @@
+ЗАДАЧА
+Ты помогаешь сделать смысловую выжимку по автоматически собранным публикациям.
+Ниже: паспорт прогноза, блок «достаточность данных», события по темам и (если есть) ручные материалы.
+Публикации об одном событии скрипт склеил автоматически; склейка неидеальна, поэтому один сюжет
+может быть разбит на несколько событий внутри темы или повторяться на разных языках.
+
+ПРАВИЛА (обязательные)
+1. Используй только данные из этого файла. Свои знания о теме не добавляй.
+2. Каждое утверждение сопровождай ссылкой на событие в квадратных скобках, например [E03].
+3. Помечай тип каждого утверждения: ФАКТ, ЗАЯВЛЕНИЕ (укажи, чьё), МНЕНИЕ, ПРОГНОЗ.
+4. Если событие подтверждено только заголовками, пиши «по заголовку» и не додумывай подробности.
+5. Не придумывай числа. Числа найдены скриптом автоматически: сверяй их с заголовком события.
+6. Если источники противоречат друг другу, покажи оба варианта.
+7. Ссылок на статьи в этом файле нет, открывать их не нужно.
+8. Блок «достаточность данных» построен на совпадении слов из паспорта и не доказывает факт: скрипт не
+   отличает «выполнено» от «планируется». Проверь приведённые предложения: если они говорят о планах,
+   ожиданиях или прошлых демонстрациях, а не о выполнении пункта, так и напиши.
+   Пункты со статусом «найдено только в сторонних источниках, не засчитано» не считай подтверждёнными:
+   пиши «косвенные признаки» или «данных нет».
+9. Блок «оценки рынков прогнозов» это мнения участников рынка. Используй их только как ориентир для
+   сравнения, не как свидетельство.
+10. Первоисточники (документы регуляторов, официальные страницы, расписание запусков) важнее пересказов
+    в СМИ. При расхождении покажи оба варианта. Даты в расписании запусков переносятся.
+11. Блок «динамика тем по месяцам» посчитан скриптом по заголовкам. Утверждения о росте или падении
+    темы основывай на нём (ссылайся как [динамика тем]), сравнивай доли, а не только штуки, и не делай
+    вывода при пометке «мало данных». Числа в этом блоке не пересчитывай и не придумывай.
+12. Блок «словарь тем: частые слова» служебный: он нужен для настройки паспорта, не используй его
+    как факты о теме.
+
+ФОРМАТ ОТВЕТА
+1. Хронология по темам: дата, что произошло, метка, ссылка [E..]. Внутри темы объединяй события одного сюжета.
+2. Что данные говорят по главному вопросу: по каждому пункту критерия разрешения написать «подтверждено в данных», «косвенные признаки» или «данных нет».
+3. Противоречия и неясности.
+4. Чего не хватает и какие первоисточники стоит проверить отдельно.
+
+================================================================
+РЕЖИМ «НА ДАТУ»: данные собраны на дату 2026-06-30; всё позже этой даты отсечено.
+Правило: не используй знания о событиях после этой даты, даже если они тебе известны. Оценивай только по данным ниже.
+Отсечено по as_of: 8 (из них без даты: 0).
+Полные тексты статей не загружались (в них могли быть правки после даты as_of).
+================================================================
+ПАСПОРТ ПРОГНОЗА
+forecast_question: Будет ли на любом заседании FOMC с 1 июля по 31 октября 2026 года снижен целевой диапазон ставки по федеральным фондам?
+resolution_criterion: ДА, если в официальном заявлении FOMC по итогам любого заседания в период с 1 июля по 31 октября 2026 года объявлено снижение целевого диапазона ставки. Сохранение или повышение ставки, заявления членов Комитета и ожидания рынка не считаются. Иначе НЕТ.
+deadline: 2026-10-31
+geography: США; источники на английском и русском
+subject: Federal Reserve interest rate decisions
+verification_source: federalreserve.gov (заявления FOMC)
+
+================================================================
+ДИНАМИКА ТЕМ ПО МЕСЯЦАМ (подсчёт скриптом по заголовкам публикаций; не по текстам)
+Период: 2026-01-01 … 2026-06-30; половины делятся по дате 2026-04-01.
+Публикация может входить в несколько тем; повторы одного сюжета не склеены, число публикаций не равно числу сюжетов. Доля считается от всех собранных публикаций за ту же половину периода.
+Без даты: 0; вне периода: 0.
+Тема | 2026-01 | 2026-02 | 2026-03 | 2026-04 | 2026-05 | 2026-06 | 1-я половина (шт., доля) | 2-я половина (шт., доля) | пометка
+Решения и ставка | 13 | 17 | 45 | 36 | 21 | 56 | 75, 40.5% | 113, 44.0% | 
+Инфляция | 2 | 9 | 21 | 13 | 10 | 23 | 32, 17.3% | 46, 17.9% | 
+Рынок труда | 1 | 4 | 1 | 0 | 1 | 5 | 6, 3.2% | 6, 2.3% | 
+Руководство Fed | 5 | 1 | 4 | 8 | 4 | 22 | 10, 5.4% | 34, 13.2% | 
+Рынки | 0 | 1 | 2 | 4 | 1 | 5 | 3, 1.6% | 10, 3.9% | 
+Всего публикаций | 48 | 34 | 103 | 72 | 43 | 142 | 185 | 257 |
+Оговорка: данные собраны Google News окнами по датам, GDELT и RSS. RSS отдаёт только свежие записи, поэтому рост в последних месяцах может быть эффектом источников. Для выводов о росте сравнивай доли, а не только штуки, и не делай вывода при пометке «мало данных».
+
+================================================================
+СЛОВАРЬ ТЕМ: ЧАСТЫЕ СЛОВА В СОБЫТИЯХ БЕЗ ТЕМЫ «Прочее» (служебный блок для настройки паспорта; событий без темы: 120; слово считается один раз на событие)
+Слова: ставку (10); ставки (10); meeting (9); warsh (9); mortgage (8); trump (7); iran (6); decision (6); expect (6); next (6); gold (5); market (5); drop (5); march (5); сохранила (4); wednesday (4); raise (4); steady (4); unchanged (4); means (4); path (4); odds (4); should (4); уровне (3); ключевую (3)
+Пары слов: сша сохранила (4); сохранила ставку (4); ключевую ставку (3); сохранила базовую (3); iran war (3); без изменений (3); decision wednesday (3); latest decision (3); holds steady (3); kevin warsh (3); oil price (3); оставила ключевую (2); уровне после (2); прежнем уровне (2); ставку прежнем (2)
+
+================================================================
+ЗАПРОСЫ, ПО КОТОРЫМ СОБРАНЫ ДАННЫЕ
+- основной (en): (Federal Reserve OR FOMC OR Fed) ("rate cut" OR "rate hike" OR "interest rates" OR "hold rates") | Google News: 297 (новых 297), GDELT: 3 (новых 3)
+- протоколы и прогнозы (en): (FOMC) (minutes OR projections OR "dot plot" OR dissent) | Google News: 82 (новых 42), GDELT: 0 (новых 0)
+- инфляция и рынок труда (en): (inflation OR CPI OR PCE OR jobs) (Federal Reserve OR Fed) (outlook OR expectations) | Google News: 163 (новых 72), GDELT: 3 (новых 1)
+- русский (ru): (ФРС OR Федрезерв) (ставка OR снижение OR повышение) | Google News: 35 (новых 35), GDELT: 0 (новых 0)
+
+================================================================
+СОБЫТИЯ ИЗ НОВОСТЕЙ (период 180 дн.; показано 57 из 329: до 12 на тему по числу источников и все события из блока достаточности; остальные есть в JSON-отчёте)
+
+=== ТЕМА: Решения и ставка (показано 12 из 157) ===
+
+[E02] 2026-01-26 … 2026-01-28 | источников: 9 | публикаций: 9
+  Заголовок: Fed is likely to hold interest rates steady, resisting Trump pressure. Here’s what that means for borrowers
+  Другие заголовки: WATCH: Powell holds news conference after Federal Reserve leaves interest rate unchanged | Federal Reserve leaves interest rates unchanged after 3 straight cuts as 2 officials vote against decision | Federal Reserve holds interest rates steady at its first FOMC meeting of 2026
+  Источники: CNBC, PBS, Yahoo Finance, CBS News, ABC News - Breaking News, Latest News and Videos, NBC News, MPR News, The Guardian
+
+[E17] 2026-01-28 | источников: 3 | публикаций: 3
+  Заголовок: Fed holds interest rates steady, taking a pause from rate cuts to assess the economy
+  Другие заголовки: Fed holds key interest rate steady as economic view improves | Fed holds interest rates steady, pausing rate cuts amid economic uncertainty
+  Источники: NPR, CNBC, Fox Business
+
+[E16] 2026-02-13 … 2026-02-14 | источников: 3 | публикаций: 3
+  Заголовок: Gold rises over 2% as soft inflation data rekindles Fed rate-cut hopes
+  Другие заголовки: US inflation cools more than expected, kindling hopes of Fed rate cut
+  Источники: Reuters, CNBC, South China Morning Post
+  Числа в заголовках: 2%
+
+[E03] 2026-03-15 … 2026-03-18 | источников: 8 | публикаций: 8
+  Заголовок: Wall St Week Ahead-Investors await Fed rate outlook as Iran war keeps markets on edge
+  Другие заголовки: Fed to Hold Interest Rates Steady as Iran War Scrambles the Economic Outlook | Fed holds interest rates steady in 1st move since Iran war spiked oil prices | Fed holds interest rates steady as Iran war drives up oil prices and inflation fears
+  Источники: Livemint, Bloomberg.com, ABC News - Breaking News, Latest News and Videos, The Guardian, CBS News, Fox Business, Al Jazeera, NPR
+
+[E13] 2026-03-15 … 2026-03-21 | источников: 3 | публикаций: 3
+  Заголовок: It was unthinkable a couple of weeks ago, but could the next move by the Fed be a rate hike?
+  Другие заголовки: Will The Fed's Next Rate Move Be A Hike? It's No Longer Unthinkable | Why the Fed’s Next Rate Move Could Be a Hike
+  Источники: MarketWatch, Investopedia, WSJ
+
+[E07] 2026-03-18 … 2026-03-19 | источников: 3 | публикаций: 4
+  Заголовок: As Fed Holds Steady, Oil Spike Has 2026 Rate Cut Expectations Shrinking Fast
+  Другие заголовки: Fed holds rates steady, sticks with single rate cut in 2026 | Gold Holds Steady Near $5,000 as Traders Weigh Fed Rate-Cut Path | As US Fed Holds Steady, Oil Spike Has 2026 Rate Cut Expectations Shrinking Fast
+  Источники: Morningstar, The Detroit News, Bloomberg.com
+  Числа в заголовках: $5,000
+
+[E12] 2026-04-06 … 2026-04-08 | источников: 3 | публикаций: 3
+  Заголовок: Top Fed official sees potential rate hike amid higher gas prices, inflation concerns
+  Другие заголовки: Key Fed Official Says Interest Rate Hike Is Possible as Gas Prices Soar | Fed official says interest rate hike possible as gas prices, inflation remain elevated
+  Источники: PBS, Realtor.com, Fox Business
+
+[E04] 2026-04-29 … 2026-05-01 | источников: 6 | публикаций: 6
+  Заголовок: Fed holds interest rates steady for third straight meeting, as Powell vows to remain as governor
+  Другие заголовки: Four key takeaways from Jerome Powell's final rate decision as Fed chair | Interest Rates Held Steady In Jerome Powell’s Final Fed Meeting | Fed Keeps Interest Rates on Hold in Split Decision at Final Meeting of Powell Era
+  Источники: CBS News, BBC, Forbes, Realtor.com, The Economic Times, Binance
+  Числа в заголовках: 94.9%
+
+[E10] 2026-05-20 | источников: 3 | публикаций: 3
+  Заголовок: Fed minutes show more policymakers open to a rate hike
+  Другие заголовки: Fed officials see rate hike ahead if inflation stays elevated, minutes show | Fed Minutes Show More Officials Warned of Rate-Hike Scenario
+  Источники: Reuters, CNBC, Bloomberg.com
+
+[E09] 2026-06-02 … 2026-06-04 | источников: 3 | публикаций: 3
+  Заголовок: Cleveland Fed president warns rate hikes could be on the table 'if recent trends continue' with inflation
+  Другие заголовки: Fed Official Warns of Interest Rate Hike if Inflation Doesn’t Cool | 2 Fed officials warn of interest rate hike potential
+  Источники: Yahoo Finance, Realtor.com, Axios
+
+[E01] 2026-06-15 … 2026-06-18 | источников: 30 | публикаций: 39
+  Заголовок: Kevin Warsh opens first Fed meeting June 16 with rate hold expected
+  Другие заголовки: Fed Rate Decision Today: What To Expect From Kevin Warsh’s First FOMC Meeting | All eyes turn to Fed chair Kevin Warsh and his first moves on interest rates | Fed set to make interest rate decision as inflation hits 3-year high
+  Источники: CBS News, NPR, Investopedia, NBC News, Yahoo Finance, cbs8.com, Kitco, FXStreet
+  Числа в заголовках: 1%; 3.5%; 3.75%; 3.6%; $4,300
+
+[E18] 2026-06-26 … 2026-06-27 | источников: 2 | публикаций: 3
+  Заголовок: Minneapolis Fed President Neel Kashkari says he expects a rate hike this year
+  Другие заголовки: AI boom, stubborn inflation point to rate hike ahead, says Minneapolis Fed President
+  Источники: CNBC, MPR News
+
+  … ещё 145 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Инфляция (показано 12 из 25) ===
+
+[E06] 2026-03-18 … 2026-03-20 | источников: 4 | публикаций: 4
+  Заголовок: Fed keeps interest rates unchanged
+  Другие заголовки: Federal Reserve keeps interest rates unchanged | FOMC policy meeting: Jerome Powell-led US Federal Reserve keeps interest rates unchanged; flags 'uncertai | US dollar rises after Federal Reserve leaves interest rates unchanged, while gold prices slip
+  Источники: CNN, NBC News, The Times of India, The Straits Times
+
+[E188] 2026-04-14 | источников: 1 | публикаций: 1
+  Заголовок: The Fed and Inflation: Origins of the 2 Percent Target Rate
+  Источники: Federal Reserve Bank of Atlanta
+  Числа в заголовках: 2 Percent
+
+[E170] 2026-04-27 | источников: 1 | публикаций: 1
+  Заголовок: Silver prices fall in India as strong dollar, rising oil prices, and Fed rate fears pressure metals
+  Источники: Livemint
+
+[E25] 2026-04-29 | источников: 2 | публикаций: 2
+  Заголовок: Fed keeps interest rates steady as Iran war fuels inflation
+  Другие заголовки: Fed Holds Interest Rates Steady As Iran War Stokes Inflation And Clouds Outlook
+  Источники: NBC News, Investopedia
+
+[E142] 2026-05-11 | источников: 1 | публикаций: 1
+  Заголовок: BofA and Goldman push back Fed rate‑cut expectations on inflation risks, jobs data
+  Источники: Reuters
+
+[E137] 2026-05-15 | источников: 1 | публикаций: 1
+  Заголовок: Inflation forecast surges to 6% for Q2, boosting odds of Fed rate increase
+  Источники: InvestmentNews
+  Числа в заголовках: 6%
+
+[E134] 2026-05-18 | источников: 1 | публикаций: 1
+  Заголовок: What is the relationship between inflation, interest rates, and economic growth, and what does it mean for the new Federal Reserve chair?
+  Источники: Equitable Growth
+
+[E108] 2026-06-08 | источников: 1 | публикаций: 1
+  Заголовок: June 17 Rate Meeting Preview: New Fed Chair Faces Dilemma, Siding With White House or Curbing Inflation?
+  Источники: TradingKey
+
+[E106] 2026-06-09 | источников: 1 | публикаций: 1
+  Заголовок: US CPI Preview: Higher Inflation Could Reinforce Fed Rate-Hike Bets
+  Источники: Markets.com
+
+[E98] 2026-06-13 | источников: 1 | публикаций: 1
+  Заголовок: Fed June Rate Decision Preview: Stubborn Inflation Fuels Hawkish Expectations, How Will US Stocks, Dollar and Gold React?
+  Источники: TradingKey
+
+[E57] 2026-06-25 | источников: 1 | публикаций: 1
+  Заголовок: Bond Traders Trim Fed Rate-Hike Bets After Benign Inflation Data
+  Источники: Bloomberg.com
+
+[E44] 2026-06-30 | источников: 1 | публикаций: 1
+  Заголовок: Gold falls as Gulf tensions fuel inflation fears , Fed rate - hike bets
+  Источники: zawya.com
+  Ссылка: https://www.zawya.com/en/economy/global/gold-falls-as-gulf-tensions-fuel-inflation-fears-fed-rate-hike-bets-qoubp0t1
+
+  … ещё 13 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Рынок труда (показано 7 из 7) ===
+
+[E329] 2026-01-09 | источников: 1 | публикаций: 1
+  Заголовок: Fed seen on longer rate-cut pause after December jobs data
+  Источники: Reuters
+
+[E296] 2026-02-11 | источников: 1 | публикаций: 1
+  Заголовок: Fed's interest rate pause bolstered by jobs data, but concerns linger
+  Источники: Reuters
+
+[E297] 2026-02-11 | источников: 1 | публикаций: 1
+  Заголовок: Lower Unemployment Rate Supports Longer Pause for Fed
+  Источники: The New York Times
+
+[E275] 2026-02-23 | источников: 1 | публикаций: 1
+  Заголовок: Fed’s Waller Says March Rate Call Depends on Labor Market
+  Источники: Bloomberg.com
+
+[E262] 2026-03-07 | источников: 1 | публикаций: 1
+  Заголовок: Traders revamp Fed rate-cut bets as jobs dip, oil rises
+  Источники: TheStreet
+
+[E114] 2026-06-05 | источников: 1 | публикаций: 1
+  Заголовок: Gold Erases Last of 2026 Price Gains as Fed Rate Bets Soar on Strong Jobs Shock
+  Источники: BullionVault
+
+[E115] 2026-06-05 | источников: 1 | публикаций: 1
+  Заголовок: Investors boost bets for Fed rate rise after bumper US jobs report
+  Источники: Financial Times
+
+
+=== ТЕМА: Руководство Fed (показано 12 из 18) ===
+
+[E36] 2026-01-30 | источников: 2 | публикаций: 2
+  Заголовок: What Kevin Warsh as Fed Chair Could Mean for Interest Rates
+  Другие заголовки: Trump's New Fed Chair Kevin Warsh: The Impact And Rate Path For 2026 (NYSEARCA:SPY)
+  Источники: Morningstar, Seeking Alpha
+
+[E176] 2026-04-21 | источников: 1 | публикаций: 1
+  Заголовок: What does the standoff over Trump's Fed chair nominee mean for interest rates?
+  Источники: ABC News - Breaking News, Latest News and Videos
+
+[E178] 2026-04-21 | источников: 1 | публикаций: 1
+  Заголовок: Kevin Warsh testifies he never made a deal with Trump to lower interest rates as Fed chair
+  Источники: Yahoo Finance
+
+[E179] 2026-04-21 | источников: 1 | публикаций: 1
+  Заголовок: GOP’s Kennedy Grills Trump Fed Nominee, Straight Up Asks if He Promised to Lower Interest Rates
+  Источники: Mediaite
+
+[E119] 2026-05-31 | источников: 1 | публикаций: 1
+  Заголовок: 18 Words From Fed Chair Kevin Warsh That Could Keep Interest Rates Higher for Years
+  Источники: 24/7 Wall St.
+
+[E91] 2026-06-16 | источников: 1 | публикаций: 1
+  Заголовок: Where markets think Fed chairman Warsh is taking interest rates
+  Источники: CNBC
+
+[E93] 2026-06-16 | источников: 1 | публикаций: 1
+  Заголовок: Fed Chair Warsh expected to withhold 'dot' from central bank's interest rate outlook
+  Источники: CNBC
+
+[E64] 2026-06-18 | источников: 1 | публикаций: 1
+  Заголовок: Despite Donald Trump’s new fed chair, interest rates might go up
+  Источники: 1A | Speak Freely
+
+[E39] 2026-06-22 | источников: 1 | публикаций: 2
+  Заголовок: Will New US Fed Chair Kevin Warsh Raise Interest Rates This Year?
+  Источники: Morningstar
+
+[E51] 2026-06-28 | источников: 1 | публикаций: 1
+  Заголовок: President Donald Trump Just Took a Jab at His Handpicked Fed Chair, Kevin Warsh, Over Interest Rates
+  Источники: The Motley Fool
+
+[E47] 2026-06-29 | источников: 1 | публикаций: 1
+  Заголовок: Fed Chair's Plan Could Reshape Interest Rates This Year
+  Источники: Investopedia
+
+[E43] 2026-06-30 | источников: 1 | публикаций: 1
+  Заголовок: Trump firing Fed board governor via social media post didnt meet due process requirements
+  Источники: interest.co.nz
+  Ссылка: https://www.interest.co.nz/public-policy/139193/us-federal-reserve-independence-secures-important-not-final-victory-us-supreme
+
+  … ещё 6 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Рынки (показано 2 из 2) ===
+
+[E92] 2026-06-16 | источников: 1 | публикаций: 1
+  Заголовок: Dollar firms as Fed holds interest rates steady
+  Источники: CNBC
+
+[E66] 2026-06-18 | источников: 1 | публикаций: 1
+  Заголовок: Dollar Sees ‘Bullish Break’ as Fed Rate-Hike Bets Fuel Rally
+  Источники: Bloomberg.com
+
+
+=== ТЕМА: Прочее (показано 12 из 120) ===
+
+[E38] 2026-01-27 | источников: 2 | публикаций: 2
+  Заголовок: The Fed releases its latest interest rate decision Wednesday. Here's what to expect
+  Другие заголовки: Federal Reserve meets Wednesday for its first interest rate decision of 2026. Here's what to expect.
+  Источники: CNBC, CBS News
+
+[E37] 2026-01-28 … 2026-01-29 | источников: 2 | публикаций: 2
+  Заголовок: ФРС сохранила базовую процентную ставку на прежнем уровне после трех снижений
+  Другие заголовки: ФРС США сохранила ставку без изменений после трех снижений подряд
+  Источники: Forbes.ru, Эксперт
+
+[E40] 2026-03-02 … 2026-03-05 | источников: 1 | публикаций: 2
+  Заголовок: Could the Fed Raise Interest Rates In 2026?
+  Другие заголовки: Could the US Fed Raise Interest Rates In 2026?
+  Источники: Morningstar
+
+[E34] 2026-03-03 … 2026-03-06 | источников: 2 | публикаций: 2
+  Заголовок: Fed’s Hammack Says She Sees Two-Sided Risks to Interest Rates
+  Источники: Crain's Cleveland, Bloomberg.com
+
+[E15] 2026-03-16 … 2026-03-18 | источников: 3 | публикаций: 3
+  Заголовок: Iran war is making it harder for the Federal Reserve to cut interest rates
+  Другие заголовки: Will the Fed cut interest rates? What we know as Iran war clouds picture | Will the Federal Reserve cut interest rates in 2026?
+  Источники: CBS News, USA Today, Fox Business
+
+[E14] 2026-03-18 … 2026-03-19 | источников: 3 | публикаций: 3
+  Заголовок: ФРС ожидаемо сохранила базовую ставку в диапазоне 3,5-3,75%
+  Другие заголовки: ФРС во второй раз подряд сохранила ставку. Перспективы ее снижения — под вопросом | ФРС США сохранила ставку, а курс доллара вырос 19.03.2026
+  Источники: Интерфакс, Oninvest, Финам
+  Числа в заголовках: 3,75%
+
+[E11] 2026-04-29 … 2026-04-30 | источников: 3 | публикаций: 3
+  Заголовок: ФРС США сохранила ставку, Пауэлл останется в правлении
+  Другие заголовки: ФРС США сохранила ставку на уровне 3,5–3,75% годовых | ФРС США сохранила базовую ставку
+  Источники: Euronews.com, Ведомости, Forbes.kz
+  Числа в заголовках: 3,75%
+
+[E24] 2026-05-08 | источников: 2 | публикаций: 2
+  Заголовок: Fed unlikely to cut interest rates until second half of 2027, Bank of America says
+  Другие заголовки: Fed unlikely to cut interest rates until 2027, Bank of America says
+  Источники: CBS News, Yahoo Finance
+
+[E05] 2026-06-17 | источников: 5 | публикаций: 5
+  Заголовок: ФРС сохранила ставку, но допускает повышение в этом году
+  Другие заголовки: ФРС сохранила ставку на прежнем уровне после назначения нового главы | ФРС ожидаемо оставила ключевую ставку на уровне 3,5-3,75% | ФРС США сохранила ставку на уровне 3,5–3,75%
+  Источники: Euronews.com, Эксперт, Интерфакс, Ведомости, Финам
+  Числа в заголовках: 3,75%
+
+[E08] 2026-06-17 … 2026-06-18 | источников: 3 | публикаций: 3
+  Заголовок: ФРС США повысила прогнозы по ставке и инфляции на 2026 год 17.06.2026
+  Другие заголовки: ФРС повысила прогноз инфляции в США на 2026 год и ожидает повышения ставки | Доллар США взлетел до максимума более чем за год на ожиданиях повышения ставки ФРС
+  Источники: Финам, Интерфакс, Oninvest
+
+[E48] 2026-06-29 | источников: 1 | публикаций: 1
+  Заголовок: CAPITAL IDEAS: What happens to the stock market if the Federal Reserve raises interest rates?
+  Источники: The Berkshire Edge
+
+[E19] 2026-06-30 | источников: 2 | публикаций: 2
+  Заголовок: Gold heads for worst month since 2008 as Fed rate - hike bets outweigh safe - haven demand
+  Другие заголовки: Gold heads for worst month since 2008 as Fed rate-hike bets outweigh safe-haven demand
+  Источники: timesofindia.indiatimes.com, The Times of India
+  Ссылка: https://timesofindia.indiatimes.com/business/international-business/gold-heads-for-worst-month-since-2008-as-fed-rate-hike-bets-outweigh-safe-haven-demand/articleshow/132084349.cms
+
+  … ещё 108 событий этой темы не показаны (есть в JSON-отчёте)
+

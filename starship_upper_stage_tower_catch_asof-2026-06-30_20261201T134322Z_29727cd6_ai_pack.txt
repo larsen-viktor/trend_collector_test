@@ -1,0 +1,354 @@
+ЗАДАЧА
+Ты помогаешь сделать смысловую выжимку по автоматически собранным публикациям.
+Ниже: паспорт прогноза, блок «достаточность данных», события по темам и (если есть) ручные материалы.
+Публикации об одном событии скрипт склеил автоматически; склейка неидеальна, поэтому один сюжет
+может быть разбит на несколько событий внутри темы или повторяться на разных языках.
+
+ПРАВИЛА (обязательные)
+1. Используй только данные из этого файла. Свои знания о теме не добавляй.
+2. Каждое утверждение сопровождай ссылкой на событие в квадратных скобках, например [E03].
+3. Помечай тип каждого утверждения: ФАКТ, ЗАЯВЛЕНИЕ (укажи, чьё), МНЕНИЕ, ПРОГНОЗ.
+4. Если событие подтверждено только заголовками, пиши «по заголовку» и не додумывай подробности.
+5. Не придумывай числа. Числа найдены скриптом автоматически: сверяй их с заголовком события.
+6. Если источники противоречат друг другу, покажи оба варианта.
+7. Ссылок на статьи в этом файле нет, открывать их не нужно.
+8. Блок «достаточность данных» построен на совпадении слов из паспорта и не доказывает факт: скрипт не
+   отличает «выполнено» от «планируется». Проверь приведённые предложения: если они говорят о планах,
+   ожиданиях или прошлых демонстрациях, а не о выполнении пункта, так и напиши.
+   Пункты со статусом «найдено только в сторонних источниках, не засчитано» не считай подтверждёнными:
+   пиши «косвенные признаки» или «данных нет».
+9. Блок «оценки рынков прогнозов» это мнения участников рынка. Используй их только как ориентир для
+   сравнения, не как свидетельство.
+10. Первоисточники (документы регуляторов, официальные страницы, расписание запусков) важнее пересказов
+    в СМИ. При расхождении покажи оба варианта. Даты в расписании запусков переносятся.
+11. Блок «динамика тем по месяцам» посчитан скриптом по заголовкам. Утверждения о росте или падении
+    темы основывай на нём (ссылайся как [динамика тем]), сравнивай доли, а не только штуки, и не делай
+    вывода при пометке «мало данных». Числа в этом блоке не пересчитывай и не придумывай.
+12. Блок «словарь тем: частые слова» служебный: он нужен для настройки паспорта, не используй его
+    как факты о теме.
+
+ФОРМАТ ОТВЕТА
+1. Хронология по темам: дата, что произошло, метка, ссылка [E..]. Внутри темы объединяй события одного сюжета.
+2. Что данные говорят по главному вопросу: по каждому пункту критерия разрешения написать «подтверждено в данных», «косвенные признаки» или «данных нет».
+3. Противоречия и неясности.
+4. Чего не хватает и какие первоисточники стоит проверить отдельно.
+
+================================================================
+РЕЖИМ «НА ДАТУ»: данные собраны на дату 2026-06-30; всё позже этой даты отсечено.
+Правило: не используй знания о событиях после этой даты, даже если они тебе известны. Оценивай только по данным ниже.
+Отсечено по as_of: 1 (из них без даты: 0).
+Полные тексты статей не загружались (в них могли быть правки после даты as_of).
+================================================================
+ПАСПОРТ ПРОГНОЗА
+forecast_question: Будет ли до 30 ноября 2026 года верхняя ступень Starship поймана механическими руками башни после орбитального полёта?
+resolution_criterion: ДА, если до срока SpaceX официально сообщила о поимке верхней ступени Starship башней запуска после возвращения с орбиты. Поимка только ускорителя, посадка в океан и приводнение не считаются. Иначе НЕТ.
+deadline: 2026-11-30
+geography: США (Starbase, Техас); источники на английском и русском
+subject: Starship upper stage tower catch
+verification_source: сообщения SpaceX (spacex.com, X), FAA
+
+================================================================
+ДИНАМИКА ТЕМ ПО МЕСЯЦАМ (подсчёт скриптом по заголовкам публикаций; не по текстам)
+Период: 2026-01-01 … 2026-06-30; половины делятся по дате 2026-04-01.
+Публикация может входить в несколько тем; повторы одного сюжета не склеены, число публикаций не равно числу сюжетов. Доля считается от всех собранных публикаций за ту же половину периода.
+Без даты: 0; вне периода: 0.
+Тема | 2026-01 | 2026-02 | 2026-03 | 2026-04 | 2026-05 | 2026-06 | 1-я половина (шт., доля) | 2-я половина (шт., доля) | пометка
+Поимка и возврат | 0 | 2 | 0 | 0 | 2 | 0 | 2, 1.8% | 2, 0.7% | мало данных
+Орбитальные полёты | 15 | 22 | 32 | 15 | 153 | 26 | 69, 61.1% | 194, 63.4% | 
+Регулирование | 3 | 5 | 0 | 0 | 44 | 3 | 8, 7.1% | 47, 15.4% | 
+Техника | 3 | 9 | 19 | 16 | 67 | 7 | 31, 27.4% | 90, 29.4% | 
+Цели | 1 | 2 | 4 | 1 | 5 | 4 | 7, 6.2% | 10, 3.3% | 
+Всего публикаций | 26 | 38 | 49 | 30 | 224 | 52 | 113 | 306 |
+Оговорка: данные собраны Google News окнами по датам, GDELT и RSS. RSS отдаёт только свежие записи, поэтому рост в последних месяцах может быть эффектом источников. Для выводов о росте сравнивай доли, а не только штуки, и не делай вывода при пометке «мало данных».
+
+================================================================
+СЛОВАРЬ ТЕМ: ЧАСТЫЕ СЛОВА В СОБЫТИЯХ БЕЗ ТЕМЫ «Прочее» (служебный блок для настройки паспорта; событий без темы: 77; слово считается один раз на событие)
+Слова: нового (6); florida (6); space (6); поколения (6); billion (5); ракеты (5); musk (5); falcon (5); travel (4); rockets (4); elon (4); планирует (4); starships (3); mechazilla (3); homes (3); like (3); test (3); испытала (3); илон (3); маск (3); готовит (3); года (3); запуску (3); впервые (3); году (3)
+Пары слов: elon musk (4); нового поколения (4); илон маск (3); spent billion (2); ipo case (2); strengthens ipo (2); test strengthens (2); успешно испытала (2); чем falcon (2); time uranus (2); travel time (2)
+
+================================================================
+ЗАПРОСЫ, ПО КОТОРЫМ СОБРАНЫ ДАННЫЕ
+- основной (en): (Starship) (catch OR "tower catch" OR chopsticks OR "ship catch") | Google News: 61 (новых 61), GDELT: 0 (новых 0)
+- полёты (en): (Starship) (orbital OR orbit OR "next flight" OR launch) (SpaceX) | Google News: 237 (новых 198), GDELT: 0 (новых 0)
+- лицензии (en): (Starship) (FAA OR license OR approval OR "launch date" OR static fire) | Google News: 98 (новых 28), GDELT: 0 (новых 0)
+- русский (ru): (Starship OR Старшип) (Starbase OR запуск OR ловля OR башня) | Google News: 54 (новых 54), GDELT: 79 (новых 79)
+
+================================================================
+СОБЫТИЯ ИЗ НОВОСТЕЙ (период 180 дн.; показано 57 из 295: до 12 на тему по числу источников и все события из блока достаточности; остальные есть в JSON-отчёте)
+
+=== ТЕМА: Поимка и возврат (показано 4 из 4) ===
+
+[E257] 2026-02-26 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX Starship Ship Catch: Two Ocean Landings First
+  Источники: BASENOR - Tesla Accessories
+
+[E254] 2026-02-27 | источников: 1 | публикаций: 1
+  Заголовок: Elon Musk outlines plan for first Starship tower catch attempt
+  Источники: Teslarati
+
+[E121] 2026-05-22 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX launches Starship V3 for the first time, but loses booster on return
+  Источники: TechCrunch
+
+[E79] 2026-05-31 | источников: 1 | публикаций: 1
+  Заголовок: Starship Flight 12: Damage Spotted at Starbase Integration Tower
+  Источники: BASENOR - Tesla Accessories
+
+
+=== ТЕМА: Орбитальные полёты (показано 12 из 165) ===
+
+[E08] 2026-01-26 … 2026-01-30 | источников: 4 | публикаций: 4
+  Заголовок: SpaceX Starship V3 gets launch date update from Elon Musk
+  Другие заголовки: Elon Musk confirms Starship Super Heavy will launch in six weeks on 12th flight | Elon Musk confirms “Starship launch in 6 weeks” as SpaceX prepares for March 2026 liftoff | Elon Musk gives an updated timeline for 1st Starship launch of 2026
+  Источники: Teslarati, India Today, The Times of India, USA Today
+
+[E07] 2026-02-21 … 2026-02-23 | источников: 4 | публикаций: 4
+  Заголовок: Elon Musk Says SpaceX Will Launch Starship 'Every Hour' In Three Years
+  Другие заголовки: Elon Musk confirms target window for next Starship launch | Elon Musk reiterates rapid Starship V3 timeline with next launch in sight | Elon Musk says SpaceX could launch Starship ‘every hour in 3 years’
+  Источники: Yahoo Finance, Digital Trends, Teslarati, The Times of India
+
+[E12] 2026-03-08 … 2026-03-12 | источников: 2 | публикаций: 4
+  Заголовок: Starship Flight 12 Booster Hits Pad 2 With Partial Engine Load
+  Другие заголовки: Starship Flight 12: Booster 19 Block 3 Hits Key Milestones on Pad 2 | Starship Flight 12: SpaceX to test Raptor 3 engines on the V3 Booster 19 for the first time | Starship Flight 12: V3 Booster 19 shows better propellant load speeds, static fire next with only 10 Raptor 3 engines
+  Источники: BASENOR - Tesla Accessories, Tesla Oracle
+
+[E11] 2026-05-07 … 2026-05-09 | источников: 3 | публикаций: 3
+  Заголовок: SpaceX's Super Heavy V3 completes full duration 33-engine static fire at full thrust
+  Другие заголовки: SpaceX Rolls Starship V3 to Launch Pad As Booster Completes Static Fire | Flight 12 Starship Booster 19 performs a full-duration 33-engine static fire test ahead of launch
+  Источники: Starlust.org, Not a Tesla App, Tesla Oracle
+
+[E01] 2026-05-21 … 2026-05-26 | источников: 35 | публикаций: 40
+  Заголовок: Flight 12 Starship launch: Watch live stream recordings with archived live updates [Scrubbed on May 21]
+  Другие заголовки: SpaceX will launch its 1st-ever Starship V3 megarocket today. The stakes couldn't be higher | What to expect from SpaceX’s most high stakes Starship launch today | SpaceX's 1st Starship V3 megarocket launch scrubbed at last minute. Sorry, Nicki Minaj
+  Источники: Space, Tesla Oracle, CBS News, The Independent, USA Today, PBS, AP News, NBC News
+
+[E10] 2026-05-21 … 2026-05-22 | источников: 3 | публикаций: 3
+  Заголовок: Ground equipment problem scrubs Starship launch attempt
+  Другие заголовки: SpaceX scrubs launch of Starship V3—the tallest and most powerful rocket ever built | SpaceX Scrubs Launch Attempt of Updated Starship Rocket
+  Источники: SpaceNews, Scientific American, The New York Times
+
+[E03] 2026-05-26 … 2026-05-29 | источников: 11 | публикаций: 11
+  Заголовок: No FAA  mishap  declaration yet on SpaceX Starship booster anomaly – The Morning Call
+  Другие заголовки: No FAA  mishap  declaration yet on SpaceX Starship booster anomaly – The Virginian - Pilot | No FAA  mishap  declaration yet on SpaceX Starship booster anomaly – Sun Sentinel | No FAA  mishap  declaration yet on SpaceX Starship booster anomaly – Daily Local
+  Источники: mcall.com, pilotonline.com, sun-sentinel.com, dailylocal.com, orlandosentinel.com, NBC News, TechCrunch, newkerala.com
+  Ссылка: https://www.mcall.com/2026/05/26/no-faa-mishap-declaration-yet-on-spacex-starship-booster-anomaly/
+
+[E02] 2026-05-27 … 2026-05-28 | источников: 27 | публикаций: 27
+  Заголовок: SpaceX Starship rockets are grounded pending investigation after test flight
+  Другие заголовки: SpaceX Starship rockets are grounded pending investigation after test flight – Winnipeg Free Press | SpaceX Starship rockets on hold pending FAA investigation
+  Источники: kiiitv.com, 13wmaz.com, wwltv.com, 12newsnow.com, winnipegfreepress.com, wgal.com, koco.com, koat.com
+  Ссылка: https://www.kiiitv.com/article/news/nation-world/spacex-starship-rockets-grounded-pending-investigation/507-99d64729-86ad-4598-b857-7440bc6a45a8
+
+[E05] 2026-06-12 … 2026-06-13 | источников: 4 | публикаций: 4
+  Заголовок: SpaceX: Five key moments, from first launch to Starship megarocket
+  Другие заголовки: SpaceX : Five key moments , from first launch to Starship megarocket
+  Источники: Digital Journal, bssnews.net, moneycontrol.com, Phys.org
+  Ссылка: https://www.bssnews.net/news/395376
+
+[E13] 2026-06-12 … 2026-06-14 | источников: 2 | публикаций: 2
+  Заголовок: SpaceX IPO valuation depends on Starship and orbital AI data centers
+  Другие заголовки: SpaceX hits $2 trillion valuation as investors bet on Starship and orbital AI data centers
+  Источники: Scientific American, DongA Science
+  Числа в заголовках: $2
+
+[E04] 2026-06-26 … 2026-06-29 | источников: 4 | публикаций: 4
+  Заголовок: SpaceX's next Starship breathes fire for 1st time in prelaunch test (video)
+  Другие заголовки: SpaceX Fires Up Ship 40 in Single-Engine Starship Static Fire | Flight 13 Starship 40 performs a single-engine static fire test, SPCX falls to the lowest since IPO | SpaceX conducts static fire test of Starship meant for Flight 13—here's what's next
+  Источники: Space, BASENOR - Tesla Accessories, Tesla Oracle, Starlust.org
+
+[E09] 2026-06-26 … 2026-06-30 | источников: 3 | публикаций: 3
+  Заголовок: SpaceX pushes to build 13-km gas pipeline to fuel Starship and boost launches
+  Другие заголовки: SpaceX to build ‘Starpipe’ gas pipeline to fuel Starship rockets | SpaceX to Build 8-Mile Gas Pipeline to Ramp Up Starship Launches at Texas Site
+  Источники: 디지털투데이, Lapaas Voice, Pipeline Technology Journal
+
+  … ещё 153 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Регулирование (показано 5 из 5) ===
+
+[E278] 2026-01-30 | источников: 1 | публикаций: 1
+  Заголовок: FAA Approves SpaceX Starship Activities At KSC
+  Источники: TalkOfTitusville.com
+
+[E277] 2026-02-03 | источников: 1 | публикаций: 1
+  Заголовок: FAA warns pilots to beware exploding rockets after repeated SpaceX Starship failures
+  Источники: The Independent
+
+[E267] 2026-02-14 | источников: 1 | публикаций: 1
+  Заголовок: FAA Greenlights New SpaceX Starship Trajectories Over U.S. Mainland
+  Источники: FLYING Magazine
+
+[E90] 2026-05-27 | источников: 1 | публикаций: 1
+  Заголовок: FAA grounds SpaceX’s Starship after booster malfunction
+  Источники: Spectrum News 13
+
+[E84] 2026-05-29 | источников: 1 | публикаций: 1
+  Заголовок: FAA grounds SpaceX Starship after V3 debut
+  Источники: Astronomy Magazine
+
+
+=== ТЕМА: Техника (показано 12 из 32) ===
+
+[E24] 2026-04-27 … 2026-04-28 | источников: 2 | публикаций: 2
+  Заголовок: SpaceX 'Test Like You Fly' Video Reveals Starship V3 Details
+  Другие заголовки: Free Documentary: ‘Test Like You Fly’ Shows SpaceX’s Next-Generation Starship Version 3
+  Источники: BASENOR - Tesla Accessories, 91.1 Hot Fm
+
+[E141] 2026-05-20 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX отложила запуск огромной ракеты Starship V3 на 21 мая
+  Источники: 3DNews
+
+[E06] 2026-05-21 … 2026-05-23 | источников: 4 | публикаций: 4
+  Заголовок: SpaceX готовится запустить самую мощную ракету в истории – как смотреть трансляцию Starship V3
+  Другие заголовки: SpaceX запустила самую большую ракету в истории человечества: Starship V3 взорвался в океане, ускоритель Super Heavy улетел по незапланированной траектории | SpaceX запустила Starship V3 — самую большую и мощную ракету в истории | Полет длился 65 минут: SpaceX успешно испытала самую большую и мощную в мире ракету Starship — фото, видео
+  Источники: Shazoo, iXBT.com, Лайфхакер, NV
+
+[E126] 2026-05-22 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX провела первое испытание ракеты нового поколения Starship V3
+  Источники: The Insider
+
+[E127] 2026-05-22 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX готовит первый запуск Starship V3 в космос: как посмотреть трансляцию
+  Источники: 24 Канал
+
+[E128] 2026-05-22 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX провела первый успешный запуск ракеты Starship версии V3
+  Источники: Українські Національні Новини (УНН)
+
+[E109] 2026-05-23 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX провела беспилотный испытательный полет самой большой в истории ракеты Starship V3
+  Источники: BBC
+
+[E110] 2026-05-23 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX впервые запустила новейшую мегаракету Starship V3 — корабль потерял двигатель, но продолжил полёт
+  Источники: 3DNews
+
+[E111] 2026-05-23 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX запустила в испытательный полет прототип Starship V3
+  Источники: Хабр
+
+[E94] 2026-05-24 | источников: 1 | публикаций: 1
+  Заголовок: Ударные волны от 33 двигателей Raptor: SpaceX показала эффектное видео запуска Starship нового поколения
+  Источники: iXBT.com
+
+[E56] 2026-06-16 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX's Chinese-American Engineer Goes Viral: The Truth Behind the 'Starship Queen' and the IPO Wealth Frenzy
+  Источники: finance.biggo.com
+
+[E44] 2026-06-25 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX StarShip 40 Progressing to a Static Fire
+  Источники: NextBigFuture.com
+
+  … ещё 20 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Цели (показано 12 из 12) ===
+
+[E286] 2026-01-18 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX Scrubs 2026 Starship Mars Mission
+  Источники: Medium
+
+[E271] 2026-02-09 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX Prioritizes Moon Landing Over Mars, Eyes Uncrewed Starship Mission in Early 2027
+  Источники: Drive Tesla Canada
+
+[E253] 2026-02-28 | источников: 1 | публикаций: 1
+  Заголовок: 'Pushing this competition': SpaceX's Starship might not fly on NASA's newly revamped Artemis 3 mission
+  Источники: Space
+
+[E28] 2026-03-10 … 2026-03-11 | источников: 2 | публикаций: 2
+  Заголовок: Delays with SpaceX's Starship risk NASA moon landing timeline, watchdog says
+  Источники: Yahoo! Finance Canada, Reuters
+
+[E226] 2026-03-19 | источников: 1 | публикаций: 1
+  Заголовок: NASA Hands SpaceX Starship a Bigger Moon Role — Boeing Takes the Hit
+  Источники: BASENOR - Tesla Accessories
+
+[E217] 2026-04-01 | источников: 1 | публикаций: 1
+  Заголовок: How is Artemis II SLS rocket different from Apollo era's Saturn V and SpaceX's Starship?
+  Источники: Starlust.org
+
+[E186] 2026-05-01 | источников: 1 | публикаций: 1
+  Заголовок: 3 years after explosive debut, SpaceX’s Starship still chases moon, Mars
+  Источники: Corpus Christi Caller-Times
+
+[E176] 2026-05-05 | источников: 1 | публикаций: 1
+  Заголовок: NASA wants to land astronauts on the moon in 2028. Will SpaceX's Starship or Blue Origin's Blue Moon lander be ready in time?
+  Источники: Space
+
+[E99] 2026-05-23 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX third - generation Starship , which NASA may use to put astronauts on the moon , makes debut
+  Источники: fortune.com
+  Ссылка: https://fortune.com/2026/05/23/spacex-third-generation-starship-v3-nasa-moon-lunar-landiner-debut-test-flight-ipo/
+
+[E66] 2026-06-09 | источников: 1 | публикаций: 1
+  Заголовок: How SpaceX’s IPO ambitions ride on Starship’s path to Mars
+  Источники: Financial Times
+
+[E67] 2026-06-09 | источников: 1 | публикаций: 1
+  Заголовок: NASA Names Artemis III Crew: What It Means for SpaceX Starship
+  Источники: BASENOR - Tesla Accessories
+
+[E42] 2026-06-26 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX plans eight-mile ‘Starpipe’ to fuel Mars-bound Starship
+  Источники: The Independent
+
+
+=== ТЕМА: Прочее (показано 12 из 77) ===
+
+[E23] 2026-05-01 … 2026-05-03 | источников: 2 | публикаций: 2
+  Заголовок: SpaceX has spent more than $15 billion on Starship and is racing to make rocketry resemble an airline schedule
+  Другие заголовки: SpaceX spent more than $15 billion on Starship in an effort to make rockets similar to airline travel
+  Источники: The Next Web, vijesti.me
+  Числа в заголовках: $15 billion
+
+[E58] 2026-06-15 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX expands Starship push on Florida’s space coast as major infrastructure takes shape
+  Источники: WFTV
+
+[E52] 2026-06-16 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX Faces Major Lawsuit as Starship Tests Destroy Homes in Port Isabel and South Padre Island
+  Источники: ibtimes.co.uk
+  Ссылка: https://www.ibtimes.co.uk/south-texas-homeowners-sue-spacex-rocket-damage-1802972
+
+[E53] 2026-06-16 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX IPO brings Starship to NYC | Space photo of the day for June 16, 2026
+  Источники: Space
+
+[E57] 2026-06-16 | источников: 1 | публикаций: 1
+  Заголовок: Without Starship, Will SpaceX Stock Fall Apart?
+  Источники: Trefis
+
+[E49] 2026-06-17 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX ( SPCX ) Debuts At $2 Trillion Valuation , But Starship Remains The Make - Or - Break Bet
+  Источники: foreignpolicyjournal.com
+  Числа в заголовках: $2
+  Ссылка: https://www.foreignpolicyjournal.com/2026/06/16/spacex-spcx-debuts-at-2-trillion-valuation-but-starship-remains-the-make-or-break-bet/
+
+[E47] 2026-06-19 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX to Build Massive $1.8 Billion Starship Center in Florida
+  Источники: Zamin.uz
+  Числа в заголовках: $1.8 Billion
+
+[E46] 2026-06-20 | источников: 1 | публикаций: 1
+  Заголовок: Лапы Mechazilla для ловли Super Heavy и Starship меняют: старую стартовую площадку Starbase делают копией новой
+  Источники: iXBT.com
+
+[E43] 2026-06-25 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX Preparing New Mechazilla Device for Starship in Florida
+  Источники: Zamin.uz
+
+[E40] 2026-06-26 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX Wants Its Own Gas Pipeline to Feed All the Starships
+  Источники: Gizmodo
+
+[E39] 2026-06-27 | источников: 1 | публикаций: 1
+  Заголовок: SpaceX провела первое огневое испытание нового Starship для 13-го испытательного полёта
+  Источники: 3DNews
+
+[E37] 2026-06-30 | источников: 1 | публикаций: 1
+  Заголовок: How SpaceX wants to fuel Starship’s next phase with a Texas pipeline
+  Источники: Fast Company
+
+  … ещё 65 событий этой темы не показаны (есть в JSON-отчёте)
+

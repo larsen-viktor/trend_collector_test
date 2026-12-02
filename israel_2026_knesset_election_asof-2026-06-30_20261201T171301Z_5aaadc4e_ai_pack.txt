@@ -1,0 +1,342 @@
+ЗАДАЧА
+Ты помогаешь сделать смысловую выжимку по автоматически собранным публикациям.
+Ниже: паспорт прогноза, блок «достаточность данных», события по темам и (если есть) ручные материалы.
+Публикации об одном событии скрипт склеил автоматически; склейка неидеальна, поэтому один сюжет
+может быть разбит на несколько событий внутри темы или повторяться на разных языках.
+
+ПРАВИЛА (обязательные)
+1. Используй только данные из этого файла. Свои знания о теме не добавляй.
+2. Каждое утверждение сопровождай ссылкой на событие в квадратных скобках, например [E03].
+3. Помечай тип каждого утверждения: ФАКТ, ЗАЯВЛЕНИЕ (укажи, чьё), МНЕНИЕ, ПРОГНОЗ.
+4. Если событие подтверждено только заголовками, пиши «по заголовку» и не додумывай подробности.
+5. Не придумывай числа. Числа найдены скриптом автоматически: сверяй их с заголовком события.
+6. Если источники противоречат друг другу, покажи оба варианта.
+7. Ссылок на статьи в этом файле нет, открывать их не нужно.
+8. Блок «достаточность данных» построен на совпадении слов из паспорта и не доказывает факт: скрипт не
+   отличает «выполнено» от «планируется». Проверь приведённые предложения: если они говорят о планах,
+   ожиданиях или прошлых демонстрациях, а не о выполнении пункта, так и напиши.
+   Пункты со статусом «найдено только в сторонних источниках, не засчитано» не считай подтверждёнными:
+   пиши «косвенные признаки» или «данных нет».
+9. Блок «оценки рынков прогнозов» это мнения участников рынка. Используй их только как ориентир для
+   сравнения, не как свидетельство.
+10. Первоисточники (документы регуляторов, официальные страницы, расписание запусков) важнее пересказов
+    в СМИ. При расхождении покажи оба варианта. Даты в расписании запусков переносятся.
+11. Блок «динамика тем по месяцам» посчитан скриптом по заголовкам. Утверждения о росте или падении
+    темы основывай на нём (ссылайся как [динамика тем]), сравнивай доли, а не только штуки, и не делай
+    вывода при пометке «мало данных». Числа в этом блоке не пересчитывай и не придумывай.
+12. Блок «словарь тем: частые слова» служебный: он нужен для настройки паспорта, не используй его
+    как факты о теме.
+
+ФОРМАТ ОТВЕТА
+1. Хронология по темам: дата, что произошло, метка, ссылка [E..]. Внутри темы объединяй события одного сюжета.
+2. Что данные говорят по главному вопросу: по каждому пункту критерия разрешения написать «подтверждено в данных», «косвенные признаки» или «данных нет».
+3. Противоречия и неясности.
+4. Чего не хватает и какие первоисточники стоит проверить отдельно.
+
+================================================================
+РЕЖИМ «НА ДАТУ»: данные собраны на дату 2026-06-30; всё позже этой даты отсечено.
+Правило: не используй знания о событиях после этой даты, даже если они тебе известны. Оценивай только по данным ниже.
+Отсечено по as_of: 2 (из них без даты: 0).
+Полные тексты статей не загружались (в них могли быть правки после даты as_of).
+================================================================
+ПАСПОРТ ПРОГНОЗА
+forecast_question: Получит ли в 2026 году по итогам выборов в Кнессет блок партий, поддерживавших правительство Нетаньяху на 30 июня 2026 года, не менее 61 места из 120?
+resolution_criterion: ДА, если по окончательным результатам Центральной избирательной комиссии Израиля партии, входившие в правящую коалицию на 30 июня 2026 года, в сумме получат не менее 61 места в Кнессете. Любой результат ниже 61 это НЕТ. Если выборы не пройдут до срока, НЕТ.
+deadline: 2026-11-30
+geography: Израиль; источники на английском, иврите и русском
+subject: Israel 2026 Knesset election
+verification_source: Центральная избирательная комиссия Израиля (bechirot.gov.il)
+
+================================================================
+ДИНАМИКА ТЕМ ПО МЕСЯЦАМ (подсчёт скриптом по заголовкам публикаций; не по текстам)
+Период: 2026-01-01 … 2026-06-30; половины делятся по дате 2026-04-01.
+Публикация может входить в несколько тем; повторы одного сюжета не склеены, число публикаций не равно числу сюжетов. Доля считается от всех собранных публикаций за ту же половину периода.
+Без даты: 0; вне периода: 0.
+Тема | 2026-01 | 2026-02 | 2026-03 | 2026-04 | 2026-05 | 2026-06 | 1-я половина (шт., доля) | 2-я половина (шт., доля) | пометка
+Опросы и мандаты | 9 | 12 | 10 | 10 | 17 | 24 | 31, 35.6% | 51, 29.0% | 
+Коалиция | 5 | 3 | 5 | 5 | 27 | 11 | 13, 14.9% | 43, 24.4% | 
+Оппозиция | 5 | 10 | 2 | 14 | 15 | 13 | 17, 19.5% | 42, 23.9% | 
+Суды и расследования | 0 | 0 | 1 | 0 | 0 | 0 | 1, 1.1% | 0, 0.0% | мало данных
+Безопасность | 2 | 2 | 8 | 3 | 0 | 3 | 12, 13.8% | 6, 3.4% | 
+Всего публикаций | 34 | 26 | 27 | 37 | 72 | 67 | 87 | 176 |
+Оговорка: данные собраны Google News окнами по датам, GDELT и RSS. RSS отдаёт только свежие записи, поэтому рост в последних месяцах может быть эффектом источников. Для выводов о росте сравнивай доли, а не только штуки, и не делай вывода при пометке «мало данных».
+
+================================================================
+СЛОВАРЬ ТЕМ: ЧАСТЫЕ СЛОВА В СОБЫТИЯХ БЕЗ ТЕМЫ «Прочее» (служебный блок для настройки паспорта; событий без темы: 88; слово считается один раз на событие)
+Слова: elections (31); ahead (9); political (5); faces (5); budget (5); arab (5); party (5); snap (5); vote (5); first (4); parties (4); october (3); next (3); parliament (3); september (3); bill (3); general (3); power (3); politics (3); season (3); calls (3); joint (3); biggest (2); move (2); advances (2)
+Пары слов: ahead elections (4); state budget (2); может пойти (2); party ahead (2); looms political (2)
+
+================================================================
+ЗАПРОСЫ, ПО КОТОРЫМ СОБРАНЫ ДАННЫЕ
+- основной (en): (Israel) (election OR Knesset) (poll OR seats OR coalition OR bloc) | Google News: 219 (новых 219), GDELT: 0 (новых 0)
+- Ликуд (en): (Netanyahu) (Likud) (poll OR seats OR bloc OR polling) | Google News: 87 (новых 27), GDELT: 0 (новых 0)
+- дата выборов (en): (Israel) ("election date" OR "early election" OR "dissolve Knesset" OR haredi draft) | Google News: 23 (новых 10), GDELT: 0 (новых 0)
+- русский (ru): (Израиль) (выборы OR Кнессет OR опрос) Нетаньяху | Google News: 9 (новых 9), GDELT: 0 (новых 0)
+
+================================================================
+СОБЫТИЯ ИЗ НОВОСТЕЙ (период 180 дн.; показано 55 из 234: до 12 на тему по числу источников и все события из блока достаточности; остальные есть в JSON-отчёте)
+
+=== ТЕМА: Опросы и мандаты (показано 12 из 77) ===
+
+[E06] 2026-04-25 … 2026-05-01 | источников: 3 | публикаций: 3
+  Заголовок: Likud no longer the largest party in Knesset in latest election poll
+  Другие заголовки: Poll shows new Lapid-Bennett union edging out Likud as largest party | Poll: Bennett overtakes Likud as largest party
+  Источники: The Jerusalem Post, The Times of Israel, Israel National News
+
+[E13] 2026-05-01 | источников: 2 | публикаций: 2
+  Заголовок: Bennett and Eisenkot Lead Netanyahu in Israeli Prime Minister Suitability Poll
+  Другие заголовки: Naftali Bennett, Gadi Eisenkot beat Benjamin Netanyahu for prime minister suitability, poll shows
+  Источники: The Media Line, The Jerusalem Post
+
+[E10] 2026-06-09 | источников: 2 | публикаций: 2
+  Заголовок: Most Israelis Don't Want Netanyahu to Run in the Next Election, Poll Finds - Israel Elections 2026
+  Другие заголовки: Poll: 61% of Israelis don't want Netanyahu to run for reelection, support term limits for future PMs
+  Источники: Haaretz, The Times of Israel
+  Числа в заголовках: 61%
+
+[E36] 2026-06-18 | источников: 1 | публикаций: 1
+  Заголовок: New poll sees Eisenkot sail past Bennett to tie with Netanyahu’s Likud
+  Источники: The Times of Israel
+
+[E09] 2026-06-19 … 2026-06-20 | источников: 2 | публикаций: 2
+  Заголовок: Israeli opposition would secure Knesset majority over Netanyahu bloc, poll shows
+  Другие заголовки: New poll shows majority of Israelis do not want Netanyahu to seek reelection
+  Источники: Anadolu Ajansı, The Times of Israel
+
+[E34] 2026-06-19 | источников: 1 | публикаций: 1
+  Заголовок: Gadi Eisenkot ties Benjamin Netanyahu at 21 seats, as opposition gains 61-seat majority
+  Источники: The Jerusalem Post
+  Числа в заголовках: 21 seats
+
+[E35] 2026-06-19 | источников: 1 | публикаций: 1
+  Заголовок: U.S.-Iran Deal Leaves Israel's Political Blocs Largely Unchanged, Poll Shows
+  Источники: Haaretz
+
+[E32] 2026-06-21 | источников: 1 | публикаций: 1
+  Заголовок: Over 90% of first-time voters plan to cast ballots in upcoming election, poll finds
+  Источники: The Times of Israel
+  Числа в заголовках: 90%
+
+[E28] 2026-06-23 | источников: 1 | публикаций: 1
+  Заголовок: Netanyahu pushes to reserve seats for Sa'ar, Kahlon in top ten Likud slots - report
+  Источники: The Jerusalem Post
+
+[E26] 2026-06-25 | источников: 1 | публикаций: 1
+  Заголовок: Former Israeli army chief pulls ahead of Netanyahu in opinion poll
+  Источники: Anadolu Ajansı
+
+[E27] 2026-06-25 | источников: 1 | публикаций: 1
+  Заголовок: Record 48% of Americans think US is too supportive of Israel - poll
+  Источники: The Jerusalem Post
+  Числа в заголовках: 48%
+
+[E24] 2026-06-26 | источников: 1 | публикаций: 1
+  Заголовок: In latest poll, Netanyahu's Likud gains seat as Bennett's decline continues
+  Источники: Haaretz
+
+  … ещё 65 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Коалиция (показано 12 из 45) ===
+
+[E15] 2026-01-23 | источников: 2 | публикаций: 2
+  Заголовок: Arab parties sign commitment to re-establish joint list ahead of Israel's elections
+  Другие заголовки: Israeli-Arab Joint List coalition is revived ahead of country’s general election
+  Источники: The Jerusalem Post, Jewish News
+
+[E04] 2026-04-26 … 2026-04-27 | источников: 3 | публикаций: 4
+  Заголовок: Naftali Bennett and Yair Lapid announce united run under Bennett in 2026 elections
+  Другие заголовки: Naftali Bennett, Yair Lapid join forces under unified party ahead of Israeli elections | Coalition members, including Benjamin Netanyahu, denounce Naftali Bennett, Yair Lapid | Israeli opposition leaders 'join forces' to challenge Netanyahu ahead of 2026 elections
+  Источники: The Jerusalem Post, The Times of Israel, thecradle.co
+
+[E11] 2026-05-12 … 2026-05-13 | источников: 2 | публикаций: 2
+  Заголовок: 'We no longer trust Bibi' • Top Haredi leader orders coalition collapse after Netanyahu freezes key bill
+  Другие заголовки: Israel: Netanyahu coalition faces collapse as Haredi rift widens
+  Источники: Haaretz, The New Arab
+
+[E03] 2026-05-13 … 2026-05-14 | источников: 4 | публикаций: 5
+  Заголовок: Coalition Chairman Submits Bill To Dissolve The Knesset
+  Другие заголовки: Coalition submits bill to dissolve Knesset and trigger elections within 5 months | Racing to set election terms, Netanyahu coalition moves to dissolve Knesset | Coalition files bill to dissolve Knesset, doesn’t set an election date
+  Источники: The Times of Israel, i24NEWS, Ynetnews, The Jerusalem Post
+
+[E12] 2026-05-13 | источников: 2 | публикаций: 2
+  Заголовок: Israel’s ruling coalition proposes early elections amid ultra-Orthodox anger at Netanyahu
+  Другие заголовки: Israel ruling coalition proposes dissolving parliament for early elections
+  Источники: The Guardian, Le Monde.fr
+
+[E01] 2026-05-19 … 2026-05-20 | источников: 5 | публикаций: 5
+  Заголовок: Israel’s ruling coalition submits bill to dissolve Knesset
+  Другие заголовки: Knesset dissolution bill moves forward as coalition faces haredi draft clash | MKs advance bill to dissolve Knesset, potentially trigger slightly earlier elections | Israeli Elections Inch Closer as Knesset Passes Preliminary Bill to Dissolve Parliament
+  Источники: Middle East Monitor, The Jerusalem Post, The Times of Israel, Haaretz, i24NEWS
+
+[E29] 2026-06-23 | источников: 1 | публикаций: 1
+  Заголовок: Resolving stalemate, Netanyahu, Haredi parties said to settle on October 20 election date
+  Источники: The Times of Israel
+
+[E30] 2026-06-23 | источников: 1 | публикаций: 1
+  Заголовок: Haredi parties deny report of deal with Netanyahu to pass array of pre-election laws
+  Источники: The Times of Israel
+
+[E22] 2026-06-28 | источников: 1 | публикаций: 1
+  Заголовок: With Knesset election around the corner • Netanyahu coalition makes last-ditch push for pro-Haredi, anti-judiciary bills
+  Источники: Haaretz
+
+[E19] 2026-06-29 | источников: 1 | публикаций: 1
+  Заголовок: Analysis • Netanyahu's desperate 'unity' pitch admits his far-right coalition's failure
+  Источники: Haaretz
+
+[E17] 2026-06-30 | источников: 1 | публикаций: 1
+  Заголовок: Fearing Voter Defections, Israel's Ultra-Orthodox Parties Turn on Their Coalition Allies
+  Источники: שומרים
+
+[E18] 2026-06-30 | источников: 1 | публикаций: 1
+  Заголовок: Haredis sink bill to ban Red Cross visits in Israeli prisons amid coalition feud
+  Источники: Haaretz
+
+  … ещё 33 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Оппозиция (показано 12 из 17) ===
+
+[E192] 2026-02-13 | источников: 1 | публикаций: 1
+  Заголовок: Elections committee orders Likud to delete doctored image of Bennett with Arab party heads
+  Источники: The Times of Israel
+
+[E184] 2026-02-20 | источников: 1 | публикаций: 1
+  Заголовок: Israeli elections: Can Naftali Bennett topple Benjamin Netanyahu?
+  Источники: The Jerusalem Post
+
+[E170] 2026-03-09 | источников: 1 | публикаций: 1
+  Заголовок: Opposition realizes this is the only way to win the election
+  Источники: Israel Hayom
+
+[E142] 2026-04-13 | источников: 1 | публикаций: 1
+  Заголовок: Israeli opposition leader congratulates Magyar on victory in Hungarian elections
+  Источники: Anadolu Ajansı
+
+[E07] 2026-04-26 | источников: 3 | публикаций: 3
+  Заголовок: Former Israeli Premiers Join in Bid to Oust Netanyahu in Elections
+  Другие заголовки: Former Israeli PMs Bennett, Lapid unite to challenge Netanyahu in elections | Former Israeli prime ministers Bennett, Lapid to launch joint bid in Israel’s upcoming elections
+  Источники: The New York Times, Al Jazeera, Anadolu Ajansı
+
+[E134] 2026-04-27 | источников: 1 | публикаций: 1
+  Заголовок: Analysis • Bennett and Lapid fire the opening shot in Israel's 2026 election battle
+  Источники: Haaretz
+
+[E102] 2026-05-19 | источников: 1 | публикаций: 1
+  Заголовок: Liberman says his goal for the upcoming election is to become prime minister
+  Источники: The Times of Israel
+
+[E100] 2026-05-20 | источников: 1 | публикаций: 1
+  Заголовок: Election 2026: Yair Golan Wants to Revive Israel's Zionist Left. But What Does It Stand For?
+  Источники: Haaretz
+
+[E93] 2026-05-21 | источников: 1 | публикаций: 1
+  Заголовок: Who will win Israel's critical election: Bibi or Bennett? | Daily Sabah
+  Источники: Daily Sabah
+
+[E66] 2026-06-05 | источников: 1 | публикаций: 1
+  Заголовок: Trouble for Netanyahu? New polls show opposition alliance winning majority if elections are held in Israel
+  Источники: Firstpost
+
+[E46] 2026-06-11 | источников: 1 | публикаций: 1
+  Заголовок: Opinion | Bennett's challenge is to draw in the women who may decide Israel's election
+  Источники: Haaretz
+
+[E43] 2026-06-12 | источников: 1 | публикаций: 1
+  Заголовок: In 1st, Eisenkot’s party polls even with Bennett’s, in fight to be Netanyahu election rival
+  Источники: The Times of Israel
+
+  … ещё 5 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Суды и расследования (показано 1 из 1) ===
+
+[E158] 2026-03-19 | источников: 1 | публикаций: 1
+  Заголовок: Black Cube, leaked tapes and corruption: Israeli spy firm crashes Slovenia’s election
+  Источники: POLITICO.eu
+
+
+=== ТЕМА: Безопасность (показано 6 из 6) ===
+
+[E174] 2026-03-04 | источников: 1 | публикаций: 1
+  Заголовок: How attacking Iran may help Netanyahu’s election chances
+  Источники: The Times
+
+[E171] 2026-03-06 | источников: 1 | публикаций: 1
+  Заголовок: Israeli Elections Cast Doubt on Gaza Peace Plan
+  Источники: Baker Institute
+
+[E161] 2026-03-17 | источников: 1 | публикаций: 1
+  Заголовок: Israel policy looms over Illinois primary election amid Iran war
+  Источники: Al Jazeera
+
+[E149] 2026-04-09 | источников: 1 | публикаций: 1
+  Заголовок: Iran ceasefire undercuts Benjamin Netanyahu’s election pitch
+  Источники: Financial Times
+
+[E145] 2026-04-11 | источников: 1 | публикаций: 1
+  Заголовок: Polls: Israelis Favor Resuming War with Iran, Netanyahu Likely to Lose Election
+  Источники: ASHARQ AL-AWSAT English
+
+[E31] 2026-06-22 | источников: 1 | публикаций: 1
+  Заголовок: The Iran peace plan, and what it means for Israel’s upcoming elections - opinion
+  Источники: The Jerusalem Post
+
+
+=== ТЕМА: Прочее (показано 12 из 88) ===
+
+[E14] 2026-03-30 | источников: 2 | публикаций: 2
+  Заголовок: Israel's state budget passes in Knesset, avoiding elections
+  Другие заголовки: Israel passes 2026 budget, avoiding early election
+  Источники: The Jerusalem Post, Jewish Insider
+
+[E02] 2026-04-26 … 2026-04-27 | источников: 5 | публикаций: 5
+  Заголовок: Netanyahu's biggest rivals join forces for Israel's next election
+  Другие заголовки: Netanyahu’s biggest rivals join forces for Israel’s next election | Netanyahu's two biggest rivals join forces ahead of October election | Netanyahu’s biggest political rivals join forces for Israel’s next election
+  Источники: Reuters, The Straits Times, Internazionale, Türkiye Today, The Arab Weekly
+
+[E05] 2026-06-02 | источников: 3 | публикаций: 3
+  Заголовок: Israeli parliament advances bill to dissolve itself and trigger early elections
+  Другие заголовки: MKs advance bill to dissolve Knesset and potentially move up elections to September | Israeli lawmakers advance bill to dissolve Knesset, potentially triggering early elections
+  Источники: Middle East Eye, The Times of Israel, Armenpress
+
+[E39] 2026-06-17 | источников: 1 | публикаций: 1
+  Заголовок: Israeli peace activists launch new Arab-Jewish party ahead of early election
+  Источники: The Arab Weekly
+
+[E40] 2026-06-17 | источников: 1 | публикаций: 1
+  Заголовок: Israel’s 2026 Election: What to Expect
+  Источники: horn review
+
+[E33] 2026-06-20 | источников: 1 | публикаций: 1
+  Заголовок: One election, one question: Is Netanyahu finally running out of time?
+  Источники: SBS
+
+[E08] 2026-06-26 … 2026-06-27 | источников: 2 | публикаций: 2
+  Заголовок: Israel's Netanyahu faces election challenge from hawkish ex-general
+  Другие заголовки: Israel’s Netanyahu Faces Election Challenge from Hawkish Ex-General
+  Источники: Reuters, ASHARQ AL-AWSAT English
+
+[E25] 2026-06-26 | источников: 1 | публикаций: 1
+  Заголовок: Ex-general seen as main Netanyahu rival ahead of Israel elections
+  Источники: South China Morning Post
+
+[E21] 2026-06-28 | источников: 1 | публикаций: 1
+  Заголовок: Netanyahu’s vow to build ‘broad national government’ marks familiar attempt at pre-election rebrand
+  Источники: The Times of Israel
+
+[E23] 2026-06-28 | источников: 1 | публикаций: 1
+  Заголовок: ‘He’s been humiliated’: Israel’s strongman faces re-election jitters
+  Источники: The Age
+
+[E20] 2026-06-29 | источников: 1 | публикаций: 1
+  Заголовок: СМИ: Нетаньяху может пойти на следующие выборы с собственным списком из-за разногласий в "Ликуде"
+  Источники: Anadolu Ajansı
+
+[E16] 2026-06-30 | источников: 1 | публикаций: 1
+  Заголовок: In Israel’s astonishing new reality, voters expect Netanyahu to try to sabotage elections
+  Источники: The Forward
+
+  … ещё 76 событий этой темы не показаны (есть в JSON-отчёте)
+
