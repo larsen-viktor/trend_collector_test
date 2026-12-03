@@ -1,0 +1,339 @@
+ЗАДАЧА
+Ты помогаешь сделать смысловую выжимку по автоматически собранным публикациям.
+Ниже: паспорт прогноза, блок «достаточность данных», события по темам и (если есть) ручные материалы.
+Публикации об одном событии скрипт склеил автоматически; склейка неидеальна, поэтому один сюжет
+может быть разбит на несколько событий внутри темы или повторяться на разных языках.
+
+ПРАВИЛА (обязательные)
+1. Используй только данные из этого файла. Свои знания о теме не добавляй.
+2. Каждое утверждение сопровождай ссылкой на событие в квадратных скобках, например [E03].
+3. Помечай тип каждого утверждения: ФАКТ, ЗАЯВЛЕНИЕ (укажи, чьё), МНЕНИЕ, ПРОГНОЗ.
+4. Если событие подтверждено только заголовками, пиши «по заголовку» и не додумывай подробности.
+5. Не придумывай числа. Числа найдены скриптом автоматически: сверяй их с заголовком события.
+6. Если источники противоречат друг другу, покажи оба варианта.
+7. Ссылок на статьи в этом файле нет, открывать их не нужно.
+8. Блок «достаточность данных» построен на совпадении слов из паспорта и не доказывает факт: скрипт не
+   отличает «выполнено» от «планируется». Проверь приведённые предложения: если они говорят о планах,
+   ожиданиях или прошлых демонстрациях, а не о выполнении пункта, так и напиши.
+   Пункты со статусом «найдено только в сторонних источниках, не засчитано» не считай подтверждёнными:
+   пиши «косвенные признаки» или «данных нет».
+9. Блок «оценки рынков прогнозов» это мнения участников рынка. Используй их только как ориентир для
+   сравнения, не как свидетельство.
+10. Первоисточники (документы регуляторов, официальные страницы, расписание запусков) важнее пересказов
+    в СМИ. При расхождении покажи оба варианта. Даты в расписании запусков переносятся.
+11. Блок «динамика тем по месяцам» посчитан скриптом по заголовкам. Утверждения о росте или падении
+    темы основывай на нём (ссылайся как [динамика тем]), сравнивай доли, а не только штуки, и не делай
+    вывода при пометке «мало данных». Числа в этом блоке не пересчитывай и не придумывай.
+12. Блок «словарь тем: частые слова» служебный: он нужен для настройки паспорта, не используй его
+    как факты о теме.
+
+ФОРМАТ ОТВЕТА
+1. Хронология по темам: дата, что произошло, метка, ссылка [E..]. Внутри темы объединяй события одного сюжета.
+2. Что данные говорят по главному вопросу: по каждому пункту критерия разрешения написать «подтверждено в данных», «косвенные признаки» или «данных нет».
+3. Противоречия и неясности.
+4. Чего не хватает и какие первоисточники стоит проверить отдельно.
+
+================================================================
+РЕЖИМ «НА ДАТУ»: данные собраны на дату 2026-10-01; всё позже этой даты отсечено.
+Правило: не используй знания о событиях после этой даты, даже если они тебе известны. Оценивай только по данным ниже.
+Отсечено по as_of: 6 (из них без даты: 0).
+Полные тексты статей не загружались (в них могли быть правки после даты as_of).
+================================================================
+ПАСПОРТ ПРОГНОЗА
+forecast_question: Сохранят ли республиканцы контроль над Сенатом США по итогам выборов 3 ноября 2026 года?
+resolution_criterion: ДА, если по подсчёту Associated Press республиканцы получат контроль над Сенатом по итогам выборов 3 ноября 2026 года (не менее 51 места либо 50 мест при вице-президенте-республиканце). Иначе НЕТ.
+deadline: 2026-11-30
+geography: США; источники на английском и русском
+subject: US Senate elections 2026
+verification_source: Associated Press, senate.gov
+
+================================================================
+ДИНАМИКА ТЕМ ПО МЕСЯЦАМ (подсчёт скриптом по заголовкам публикаций; не по текстам)
+Период: 2026-04-04 … 2026-10-01; половины делятся по дате 2026-07-03.
+Публикация может входить в несколько тем; повторы одного сюжета не склеены, число публикаций не равно числу сюжетов. Доля считается от всех собранных публикаций за ту же половину периода.
+Без даты: 0; вне периода: 0.
+Тема | 2026-04 | 2026-05 | 2026-06 | 2026-07 | 2026-08 | 2026-09 | 2026-10 | 1-я половина (шт., доля) | 2-я половина (шт., доля) | пометка
+Опросы | 12 | 14 | 14 | 17 | 27 | 29 | 4 | 42, 29.4% | 75, 36.6% | 
+Ключевые гонки | 10 | 22 | 12 | 27 | 20 | 17 | 4 | 46, 32.2% | 66, 32.2% | 
+Деньги и реклама | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0, 0.0% | 2, 1.0% | мало данных
+Кандидаты | 4 | 2 | 1 | 4 | 5 | 1 | 0 | 7, 4.9% | 10, 4.9% | 
+Экономика и политика | 4 | 6 | 5 | 2 | 4 | 7 | 0 | 15, 10.5% | 13, 6.3% | 
+Всего публикаций | 42 | 54 | 44 | 63 | 70 | 69 | 6 | 143 | 205 |
+Оговорка: данные собраны Google News окнами по датам, GDELT и RSS. RSS отдаёт только свежие записи, поэтому рост в последних месяцах может быть эффектом источников. Для выводов о росте сравнивай доли, а не только штуки, и не делай вывода при пометке «мало данных».
+
+================================================================
+СЛОВАРЬ ТЕМ: ЧАСТЫЕ СЛОВА В СОБЫТИЯХ БЕЗ ТЕМЫ «Прочее» (служебный блок для настройки паспорта; событий без темы: 153; слово считается один раз на событие)
+Слова: races (17); chances (13); flip (12); leader (12); republican (12); democratic (10); house (9); сенате (8); watch (7); john (7); polls (7); take (6); midterm (6); decide (6); democrat (6); трампа (5); back (5); toward (5); real (5); losing (5); shot (5); four (5); graham (5); states (5); winning (4)
+Пары слов: leader john (6); races decide (4); nate silver (4); tim scott (3); political report (3); cook political (3); races determine (3); chances losing (3); prediction markets (3); races watch (3); graham death (3); can flip (2); chances less (2); less days (2); warns gop (2)
+
+================================================================
+ЗАПРОСЫ, ПО КОТОРЫМ СОБРАНЫ ДАННЫЕ
+- основной (en): (Senate) (midterms OR "2026 elections") (Republicans OR Democrats) (majority OR control OR forecast) | Google News: 110 (новых 110), GDELT: 0 (новых 0)
+- ключевые гонки (en): ("Senate race" OR "Senate battleground") (poll OR polling) (North Carolina OR Maine OR Ohio OR Texas OR Georgia OR Michigan OR Alaska) | Google News: 140 (новых 130), GDELT: 20 (новых 20)
+- лидеры (en): (Thune OR Schumer) ("Senate majority" OR "Senate control") (2026) | Google News: 76 (новых 70), GDELT: 0 (новых 0)
+- русский (ru): (Сенат США) (выборы OR промежуточные) (республиканцы OR демократы) | Google News: 24 (новых 24), GDELT: 0 (новых 0)
+
+================================================================
+СОБЫТИЯ ИЗ НОВОСТЕЙ (период 180 дн.; показано 51 из 297: до 12 на тему по числу источников и все события из блока достаточности; остальные есть в JSON-отчёте)
+
+=== ТЕМА: Опросы (показано 12 из 83) ===
+
+[E09] 2026-04-28 | источников: 3 | публикаций: 3
+  Заголовок: Talarico leads Paxton, Cornyn in new US Senate race poll
+  Другие заголовки: Talarico leads Cornyn, Paxton in Texas Senate race, new poll shows | James Talarico leads Cornyn, Paxton in new poll of the U.S. Senate race
+  Источники: FOX 7 Austin, The Hill, KEYE
+
+[E08] 2026-05-18 … 2026-05-19 | источников: 3 | публикаций: 3
+  Заголовок: Poll shows Texas Senate race a toss-up as Cornyn and Paxton vie for GOP nod
+  Другие заголовки: Cornyn, Paxton in dead heat with Talarico as early voting begins for Texas Senate GOP runoff: Poll | New poll shows tight Texas US Senate race for Cornyn, Paxton
+  Источники: WFAA, The Hill, El Paso Times
+
+[E20] 2026-06-24 … 2026-06-25 | источников: 2 | публикаций: 2
+  Заголовок: Roy Cooper leads Michael Whatley by 14 points in new NC Senate race poll
+  Другие заголовки: New poll shows Roy Cooper leading Michael Whatley by 14 points in North Carolina US Senate race
+  Источники: CBS17.com, WCNC
+
+[E19] 2026-06-30 | источников: 2 | публикаций: 2
+  Заголовок: Paxton, Talarico deadlocked at 47% in new Texas Senate race poll
+  Другие заголовки: Shock poll: Talarico ties Paxton in Texas Senate race, threatening GOP stronghold
+  Источники: USA Today, Fox News
+  Числа в заголовках: 47%
+
+[E07] 2026-07-29 … 2026-07-31 | источников: 3 | публикаций: 3
+  Заголовок: Fox News Poll: Democratic enthusiasm shapes North Carolina Senate race
+  Другие заголовки: Cooper holds 9-point lead in North Carolina Senate race: Fox News poll | New Fox News poll shows Cooper with early lead in North Carolina Senate race
+  Источники: Fox News, The Hill, ABC11 News
+
+[E03] 2026-08-02 … 2026-08-07 | источников: 6 | публикаций: 6
+  Заголовок: Talarico notches 3-point lead over Paxton in new poll as GOP fears grow over Texas Senate race
+  Другие заголовки: Talarico holds slight lead over Paxton in Senate race, new poll shows | Most Black Texas voters back Talarico over Paxton, poll finds, despite Senate primary tensions | New poll shows Talarico expanding lead in Texas US Senate race
+  Источники: New York Post, Audacy, The Texas Tribune, Yahoo, The Center Square, The Hill
+
+[E02] 2026-08-10 … 2026-08-13 | источников: 6 | публикаций: 7
+  Заголовок: Cooper maintains 7-point lead over Whatley in NC Senate race: Poll
+  Другие заголовки: Elon Poll: Cooper continues to lead in North Carolina U.S. Senate race | Elon University poll shows Cooper with early lead over Whatley in North Carolina Senate race | Cooper maintains lead in NC’s US Senate race, but Whatley gaining in recognition, Elon poll shows
+  Источники: The Hill, Elon University, WXII, WRAL, WCNC, Carolina Journal
+
+[E17] 2026-08-25 | источников: 2 | публикаций: 2
+  Заголовок: Graham, Norman tied in South Carolina Senate poll
+  Другие заголовки: Sen. Darline Graham wins the Republican Senate primary runoff in South Carolina
+  Источники: The Hill, NBC News
+
+[E13] 2026-09-24 | источников: 2 | публикаций: 2
+  Заголовок: New poll puts Talarico ahead in Texas Senate race
+  Источники: fox4news.com, fox7austin.com
+  Ссылка: https://www.fox4news.com/election/new-poll-puts-talarico-ahead-texas-senate-race
+
+[E01] 2026-09-25 … 2026-09-28 | источников: 8 | публикаций: 8
+  Заголовок: NEW POLL: Cooper leads Whatley by 10 in North Carolina’s U.S. Senate race
+  Другие заголовки: Cooper holds 8-point lead over Whatley in US Senate race, poll shows | 'Your polls are trash!': Whatley snaps at reporter over unfavorable poll |North Carolina Senate Race | Whatley blasts  trash poll  for showing big Cooper lead in U . S . Senate race
+  Источники: Common Cause, WCNC, The Economic Times, wfae.org, whqr.org, wunc.org, WUNC News, The Hill
+  Ссылка: https://www.wfae.org/2026-09-28/whatley-blasts-trash-poll-for-showing-big-cooper-lead-in-u-s-senate-race
+
+[E05] 2026-09-26 … 2026-09-28 | источников: 3 | публикаций: 3
+  Заголовок: Graham, Andrews neck and neck in South Carolina Senate race: Poll
+  Другие заголовки: South Carolina poll shows sharp age , gender divide in Senate race | South Carolina poll shows sharp age, gender divide in Andrews vs. Graham Senate race
+  Источники: The Hill, wjcl.com, WJCL
+  Ссылка: https://www.wjcl.com/article/south-carolina-senate-poll-andrews-graham/73928606
+
+[E12] 2026-09-29 | источников: 2 | публикаций: 2
+  Заголовок: Poll finds rare Georgia  ticket splitting  as governor , Senate races diverge
+  Источники: wrdw.com, atlantanewsfirst.com
+  Ссылка: https://www.wrdw.com/2026/09/29/poll-finds-rare-georgia-ticket-splitting-governor-senate-races-diverge/
+
+  … ещё 71 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Ключевые гонки (показано 12 из 39) ===
+
+[E04] 2026-05-05 … 2026-05-07 | источников: 4 | публикаций: 4
+  Заголовок: Special election for control of Michigan's state Senate may offer fall midterm clues
+  Другие заголовки: Michigan Democrats keep control of state Senate in election win that offers clues about midterms | Chedrick Greene wins Mich. special election, ensuring Democrats keep control of state Senate | Democrats retain control of Michigan senate with ‘overperformance’ in special election
+  Источники: PBS, AP News, Toledo Blade, The Guardian
+
+[E18] 2026-07-08 … 2026-07-09 | источников: 2 | публикаций: 2
+  Заголовок: Graham Platner drops out of Senate race, allowing Maine Democrats to replace him
+  Другие заголовки: Graham Platner drops Maine Senate bid: What that means for Democrats
+  Источники: NBC News, Al Jazeera
+
+[E120] 2026-08-06 | источников: 1 | публикаций: 1
+  Заголовок: This Democrat Has Never Lost a Race. Can He Flip North Carolina’s Senate Seat?
+  Источники: WSJ
+
+[E117] 2026-08-07 | источников: 1 | публикаций: 1
+  Заголовок: Democrats gain momentum in pivotal US Senate and governor’s races in Texas
+  Источники: Al Jazeera
+
+[E98] 2026-08-18 | источников: 1 | публикаций: 1
+  Заголовок: Backlash in Michigan complicates Democrats’ road to retaking the Senate
+  Источники: The Washington Post
+
+[E96] 2026-08-19 | источников: 1 | публикаций: 1
+  Заголовок: Republican senator Dan Sullivan and Democrat Mary Peltola advance in Alaska Senate primary
+  Источники: The Guardian
+
+[E94] 2026-08-20 | источников: 1 | публикаций: 1
+  Заголовок: Alaska was a trial run for Democrats’ Senate majority hopes. How did it go?
+  Источники: CNN
+
+[E85] 2026-08-24 | источников: 1 | публикаций: 1
+  Заголовок: TEN WEEKS OUT: Democrats’ “Growing Momentum” Stretches “Toss-Up” Battle for Senate Control “Deep into Trump Country”
+  Источники: DSCC
+
+[E81] 2026-08-26 | источников: 1 | публикаций: 1
+  Заголовок: Republican with same name as incumbent Dan Sullivan advances from Alaska U.S. Senate primary
+  Источники: PBS
+
+[E48] 2026-09-25 | источников: 1 | публикаций: 1
+  Заголовок: Top U.S. Senate Republican stumps with Collins in Georgia as seat appears to slip out of reach
+  Источники: Georgia Recorder
+
+[E49] 2026-09-25 | источников: 1 | публикаций: 1
+  Заголовок: Inflation-Weary Alaskans Put Senate Control in Play
+  Источники: Bloomberg.com
+
+[E33] 2026-10-01 | источников: 1 | публикаций: 1
+  Заголовок: Schumer Super PAC Drops $2 Million in Senate Democrats’ First Texas Spend
+  Источники: NOTUS
+  Числа в заголовках: $2 Million
+
+  … ещё 27 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Деньги и реклама (показано 1 из 1) ===
+
+[E140] 2026-07-23 | источников: 1 | публикаций: 1
+  Заголовок: Scoop: Democrat Senate Super PAC targets 4 Republican seats
+  Источники: Axios
+
+
+=== ТЕМА: Кандидаты (показано 2 из 2) ===
+
+[E274] 2026-04-21 | источников: 1 | публикаций: 1
+  Заголовок: Map Shows Democrats’ Odds of Beating GOP Senate Candidates in Each State
+  Источники: Newsweek
+
+[E77] 2026-08-30 | источников: 1 | публикаций: 1
+  Заголовок: NH Democrat Senate Candidate Pappas Punts on Backing Schumer for Leader
+  Источники: Breitbart
+
+
+=== ТЕМА: Экономика и политика (показано 12 из 19) ===
+
+[E23] 2026-05-19 … 2026-05-21 | источников: 2 | публикаций: 2
+  Заголовок: 'Not a big fan' - Top Senate Republican breaks with Trump on $1.8bn 'anti-weaponisation' fund
+  Другие заголовки: Senate Republicans rebel against Trump’s $1.8 billion fund
+  Источники: BBC, NPR
+  Числа в заголовках: $1.8bn; $1.8 billion
+
+[E192] 2026-06-24 | источников: 1 | публикаций: 1
+  Заголовок: Trump to meet with Senate Republican as frustrations rise within the party
+  Источники: NPR
+
+[E189] 2026-06-25 | источников: 1 | публикаций: 1
+  Заголовок: Senate Republicans reject war powers resolution after Trump berates them at Capitol meeting
+  Источники: Los Angeles Times
+
+[E135] 2026-07-27 | источников: 1 | публикаций: 1
+  Заголовок: Why Tensions Are Mounting Between Trump and Republican Senate Leader Thune
+  Источники: Time Magazine
+
+[E123] 2026-08-03 | источников: 1 | публикаций: 1
+  Заголовок: Senate Republicans see Trump as a growing political liability
+  Источники: The Hill
+
+[E111] 2026-08-11 | источников: 1 | публикаций: 1
+  Заголовок: Trump's Thune feud backfires as Republicans flock to Senate leader's side
+  Источники: Raw Story
+
+[E112] 2026-08-11 | источников: 1 | публикаций: 1
+  Заголовок: Senate Republicans rebuke Trump's attempt to undermine GOP leader
+  Источники: Raw Story
+
+[E06] 2026-09-14 … 2026-09-17 | источников: 3 | публикаций: 3
+  Заголовок: Senate Majority Leader John Thune Commemorates Lives Lost on 9/11
+  Другие заголовки: See protesters outside of Senate Majority Leader John Thune's office | Senate Majority Leader John Thune Floats a Diesel Export Ban as Prices Hit Record Highs. Trump Pivots to a Russia Deal Instead.
+  Источники: C-SPAN, Argus Leader, Yahoo Finance
+
+[E44] 2026-09-28 | источников: 1 | публикаций: 1
+  Заголовок: Trump controversies pile on Senate Republicans as they seek midterm escape
+  Источники: Politico
+
+[E38] 2026-09-29 | источников: 1 | публикаций: 1
+  Заголовок: How Senate Democrats can stop Trump from stealing the midterms | David Walbert
+  Источники: The Guardian
+
+[E39] 2026-09-29 | источников: 1 | публикаций: 1
+  Заголовок: Senate Majority Leader Thune Defends President Trump Campaigning in Red States Ahead of Midterms
+  Источники: C-SPAN
+
+[E40] 2026-09-29 | источников: 1 | публикаций: 1
+  Заголовок: Senate majority leader says Iran war has ‘trumped everything else’ in midterms
+  Источники: Baltimore Sun
+
+  … ещё 7 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Прочее (показано 12 из 153) ===
+
+[E25] 2026-04-07 | источников: 2 | публикаций: 2
+  Заголовок: Лидер демократов в Сенате о Трампе: "Крайне больной человек"
+  Другие заголовки: «Крайне больной человек». Лидер демократов в Сенате поставил под сомнение психическое состояние Трампа после заявления об «уничтожении» Ирана
+  Источники: Українська правда, NV
+
+[E22] 2026-06-08 … 2026-06-09 | источников: 2 | публикаций: 2
+  Заголовок: Senate Majority Leader Thune on ICE Enforcement and Funding
+  Другие заголовки: Watch CNBC's full interview with Senate Majority Leader John Thune
+  Источники: C-SPAN, CNBC
+
+[E11] 2026-07-26 … 2026-07-28 | источников: 2 | публикаций: 3
+  Заголовок: Can Democrats Flip the Senate? Chances Less Than 100 Days From Midterms
+  Другие заголовки: Map shows Democrats' chances in each key Senate race with 98 days to midterms | WATCH: DSCC Vice Chair Sen. Lisa Blunt Rochester Lays Out Democrats’ Clear Path to the Senate Majority With Less Than 100 Days Until the Midterms
+  Источники: Newsweek, DSCC
+
+[E10] 2026-08-24 … 2026-08-25 | источников: 2 | публикаций: 3
+  Заголовок: ICYMI: Thune-Aligned Groups Unleash Historic $500M War Chest to Defend Senate Majority
+  Другие заголовки: Thune-aligned groups unleash historic war chest to defend Senate majority: 'Winning message' | August 24 Majority Minutes: SLF Raises $500M War Chest
+  Источники: Senate Leadership Fund, Fox News
+  Числа в заголовках: $500M
+
+[E16] 2026-09-02 | источников: 2 | публикаций: 2
+  Заголовок: Senate Majority Leader John Thune warns Republicans could lose the Senate
+  Другие заголовки: Thune Warns GOP Not to Take Senate Majority for Granted
+  Источники: The Washington Post, Newsmax
+
+[E15] 2026-09-08 | источников: 2 | публикаций: 2
+  Заголовок: The GOP was confident about keeping its Senate majority. Now the fight for control is wide open
+  Другие заголовки: The GOP Was Confident About Keeping a Senate Majority. Now the Fight for Control Is Wide Open
+  Источники: AP News, WTTW News
+
+[E14] 2026-09-13 … 2026-09-14 | источников: 2 | публикаций: 2
+  Заголовок: Сенатор Тиллис сказал, что изменится для Украины в случае победы демократов на выборах в США
+  Другие заголовки: "Это хороший ориентир": сенатор объяснил, что изменится для Украины в случае победы демократов на выборах в США
+  Источники: РБК-Україна, OBOZ.UA
+
+[E45] 2026-09-27 | источников: 1 | публикаций: 1
+  Заголовок: Republican senator says his own party are  tone deaf  as GOP spends millions to try to hold back Democratic blue wave
+  Источники: independent.co.uk
+  Ссылка: https://www.independent.co.uk/news/world/americas/us-politics/republicans-senate-race-spending-jim-justice-b3056978.html
+
+[E46] 2026-09-27 | источников: 1 | публикаций: 1
+  Заголовок: Sen. John Fetterman says it's "entirely possible" Democrats take back Senate, says "let's revisit after the midterm" on his plans
+  Источники: CBS News
+
+[E41] 2026-09-28 | источников: 1 | публикаций: 1
+  Заголовок: New polls have Democrats thinking big on Senate
+  Источники: The Hill
+
+[E37] 2026-09-29 | источников: 1 | публикаций: 1
+  Заголовок: Senate Democrats Seem Determined to Protect Data Centers and Everyone Should Know It
+  Источники: hotair.com
+  Ссылка: https://hotair.com/tree-hugging-sister/2026/09/28/senate-democrats-seem-determined-to-protect-data-centers-and-everyone-should-know-it-n3819410
+
+[E32] 2026-10-01 | источников: 1 | публикаций: 1
+  Заголовок: Tim Scott : Republicans Will  Hold the Senate Majority Without Question
+  Источники: breitbart.com
+  Ссылка: https://www.breitbart.com/politics/2026/09/30/nrsc-chair-tim-scott-republicans-will-hold-the-senate-majority-without-question/
+
+  … ещё 141 событий этой темы не показаны (есть в JSON-отчёте)
+

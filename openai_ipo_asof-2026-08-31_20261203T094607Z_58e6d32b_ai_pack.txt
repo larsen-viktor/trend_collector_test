@@ -1,0 +1,421 @@
+ЗАДАЧА
+Ты помогаешь сделать смысловую выжимку по автоматически собранным публикациям.
+Ниже: паспорт прогноза, блок «достаточность данных», события по темам и (если есть) ручные материалы.
+Публикации об одном событии скрипт склеил автоматически; склейка неидеальна, поэтому один сюжет
+может быть разбит на несколько событий внутри темы или повторяться на разных языках.
+
+ПРАВИЛА (обязательные)
+1. Используй только данные из этого файла. Свои знания о теме не добавляй.
+2. Каждое утверждение сопровождай ссылкой на событие в квадратных скобках, например [E03].
+3. Помечай тип каждого утверждения: ФАКТ, ЗАЯВЛЕНИЕ (укажи, чьё), МНЕНИЕ, ПРОГНОЗ.
+4. Если событие подтверждено только заголовками, пиши «по заголовку» и не додумывай подробности.
+5. Не придумывай числа. Числа найдены скриптом автоматически: сверяй их с заголовком события.
+6. Если источники противоречат друг другу, покажи оба варианта.
+7. Ссылок на статьи в этом файле нет, открывать их не нужно.
+8. Блок «достаточность данных» построен на совпадении слов из паспорта и не доказывает факт: скрипт не
+   отличает «выполнено» от «планируется». Проверь приведённые предложения: если они говорят о планах,
+   ожиданиях или прошлых демонстрациях, а не о выполнении пункта, так и напиши.
+   Пункты со статусом «найдено только в сторонних источниках, не засчитано» не считай подтверждёнными:
+   пиши «косвенные признаки» или «данных нет».
+9. Блок «оценки рынков прогнозов» это мнения участников рынка. Используй их только как ориентир для
+   сравнения, не как свидетельство.
+10. Первоисточники (документы регуляторов, официальные страницы, расписание запусков) важнее пересказов
+    в СМИ. При расхождении покажи оба варианта. Даты в расписании запусков переносятся.
+11. Блок «динамика тем по месяцам» посчитан скриптом по заголовкам. Утверждения о росте или падении
+    темы основывай на нём (ссылайся как [динамика тем]), сравнивай доли, а не только штуки, и не делай
+    вывода при пометке «мало данных». Числа в этом блоке не пересчитывай и не придумывай.
+12. Блок «словарь тем: частые слова» служебный: он нужен для настройки паспорта, не используй его
+    как факты о теме.
+
+ФОРМАТ ОТВЕТА
+1. Хронология по темам: дата, что произошло, метка, ссылка [E..]. Внутри темы объединяй события одного сюжета.
+2. Что данные говорят по главному вопросу: по каждому пункту критерия разрешения написать «подтверждено в данных», «косвенные признаки» или «данных нет».
+3. Противоречия и неясности.
+4. Чего не хватает и какие первоисточники стоит проверить отдельно.
+
+================================================================
+РЕЖИМ «НА ДАТУ»: данные собраны на дату 2026-08-31; всё позже этой даты отсечено.
+Правило: не используй знания о событиях после этой даты, даже если они тебе известны. Оценивай только по данным ниже.
+Отсечено по as_of: 8 (из них без даты: 0).
+Полные тексты статей не загружались (в них могли быть правки после даты as_of).
+================================================================
+ПАСПОРТ ПРОГНОЗА
+forecast_question: Начнутся ли до 30 ноября 2026 года торги акциями OpenAI на бирже (завершённое IPO или прямой листинг)?
+resolution_criterion: ДА, если до срока акции OpenAI начнут торговаться на публичной бирже (NYSE, Nasdaq или другой). Конфиденциальная или публичная подача заявки в SEC, начало road show, заявления о планах, цены вторичного рынка и частные раунды не считаются. Иначе НЕТ.
+deadline: 2026-11-30
+geography: США; источники на английском и русском
+subject: OpenAI IPO
+verification_source: сайты бирж (NYSE, Nasdaq), документы SEC на sec.gov
+
+================================================================
+ДИНАМИКА ТЕМ ПО МЕСЯЦАМ (подсчёт скриптом по заголовкам публикаций; не по текстам)
+Период: 2026-03-04 … 2026-08-31; половины делятся по дате 2026-06-02.
+Публикация может входить в несколько тем; повторы одного сюжета не склеены, число публикаций не равно числу сюжетов. Доля считается от всех собранных публикаций за ту же половину периода.
+Без даты: 0; вне периода: 0.
+Тема | 2026-03 | 2026-04 | 2026-05 | 2026-06 | 2026-07 | 2026-08 | 1-я половина (шт., доля) | 2-я половина (шт., доля) | пометка
+Заявки и документы | 2 | 1 | 14 | 39 | 1 | 2 | 25, 12.5% | 34, 8.0% | 
+Сроки и планы | 2 | 9 | 12 | 67 | 8 | 33 | 24, 12.0% | 107, 25.2% | 
+Оценка и капитал | 4 | 7 | 11 | 18 | 12 | 18 | 26, 13.0% | 44, 10.4% | 
+Структура и суды | 0 | 1 | 4 | 1 | 4 | 0 | 5, 2.5% | 5, 1.2% | 
+Конкуренты | 3 | 15 | 24 | 103 | 24 | 25 | 61, 30.5% | 133, 31.3% | 
+Всего публикаций | 25 | 68 | 87 | 249 | 72 | 124 | 200 | 425 |
+Оговорка: данные собраны Google News окнами по датам, GDELT и RSS. RSS отдаёт только свежие записи, поэтому рост в последних месяцах может быть эффектом источников. Для выводов о росте сравнивай доли, а не только штуки, и не делай вывода при пометке «мало данных».
+
+================================================================
+СЛОВАРЬ ТЕМ: ЧАСТЫЕ СЛОВА В СОБЫТИЯХ БЕЗ ТЕМЫ «Прочее» (служебный блок для настройки паспорта; событий без темы: 181; слово считается один раз на событие)
+Слова: ahead (27); altman (17); chatgpt (13); before (13); plans (11); stock (11); billion (10); investors (9); potential (7); перед (7); microsoft (7); race (7); revenue (7); just (7); planned (6); reportedly (6); risk (6); softbank (6); business (5); retail (5); another (5); company (5); files (5); mega (5); tech (5)
+Пары слов: sam altman (11); ahead planned (6); ahead potential (5); retail investors (4); data center (3); things know (3); potential report (2); reaches billion (2); faces another (2); brad lightcap (2); chatgpt maker (2); greg brockman (2); consolidates under (2); within next (2); risk factor (2)
+
+================================================================
+ЗАПРОСЫ, ПО КОТОРЫМ СОБРАНЫ ДАННЫЕ
+- основной (en): (OpenAI) ("IPO" OR "initial public offering" OR "public listing" OR "S-1") | Google News: 461 (новых 461), GDELT: 0 (новых 0)
+- сроки (en): (OpenAI) (IPO) (September OR "this year" OR 2027 OR delay OR timeline OR "road show") | Google News: 264 (новых 84), GDELT: 0 (новых 0)
+- оценка и банки (en): (OpenAI) (valuation OR tender OR funding OR "Goldman Sachs" OR "Morgan Stanley") (IPO OR listing) | Google News: 186 (новых 33), GDELT: 0 (новых 0)
+- русский (ru): (OpenAI) (IPO OR размещение OR биржа OR листинг) | Google News: 55 (новых 55), GDELT: 0 (новых 0)
+
+================================================================
+СОБЫТИЯ ИЗ НОВОСТЕЙ (период 180 дн.; показано 64 из 475: до 12 на тему по числу источников и все события из блока достаточности; остальные есть в JSON-отчёте)
+
+=== ТЕМА: Заявки и документы (показано 12 из 43) ===
+
+[E24] 2026-03-23 … 2026-03-25 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI calls out Microsoft reliance as risk in investor document ahead of expected IPO
+  Другие заголовки: OpenAI Calls Microsoft Reliance a Top Risk in Pre-IPO Filing | OpenAI Flags Microsoft as ‘Top Risk’ in Pre-IPO Document
+  Источники: CNBC, WinBuzzer, Yahoo Finance
+
+[E58] 2026-05-20 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI to confidentially file for IPO as soon as Friday: Source
+  Другие заголовки: OpenAI Could Confidentially File For IPO As Soon As Friday, Report Says
+  Источники: CNBC, Forbes
+
+[E59] 2026-05-20 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI could steal SpaceX IPO’s thunder, with Sam Altman filing as soon as Friday
+  Другие заголовки: OpenAI IPO filing could come before SpaceX goes public: Will Sam Altman beat Elon Musk and Anthropic in th
+  Источники: MarketWatch, The Economic Times
+
+[E06] 2026-06-01 … 2026-06-02 | источников: 5 | публикаций: 5
+  Заголовок: Anthropic Files Confidentially for IPO in Race With OpenAI
+  Другие заголовки: Anthropic confidentially files its S-1 first—but the IPO race with OpenAI is just beginning | Anthropic Files for IPO at Over $1 Trillion Valuation, Surpassing OpenAI | The AI IPO race is on: Anthropic confidentially files after surpassing OpenAI in valuation - San Francisco Business Times
+  Источники: Bloomberg.com, Fortune, TradingView, The Business Journals, The Straits Times
+  Числа в заголовках: $1
+
+[E52] 2026-06-01 … 2026-06-04 | источников: 2 | публикаций: 2
+  Заголовок: Anthropic files confidential IPO paperwork ahead of OpenAI
+  Другие заголовки: Anthropic Files Confidential IPO Paperwork Ahead of OpenAI
+  Источники: Yahoo Finance, THE ELEC, Korea Electronics Industry Media
+
+[E53] 2026-06-04 | источников: 2 | публикаций: 2
+  Заголовок: $960 Billion: Anthropic Beats OpenAI to the IPO Filing in a Race That Could Reshape AI Investing
+  Источники: Yahoo Finance, 24/7 Wall St.
+  Числа в заголовках: $960 Billion
+
+[E02] 2026-06-08 … 2026-06-10 | источников: 17 | публикаций: 18
+  Заголовок: OpenAI confidentially files for initial public offering on US stock market
+  Другие заголовки: OpenAI files for US IPO after Anthropic as AI giants head to public markets | Tech giant OpenAI files for US initial public offering | OpenAI confidentially files for IPO, signaling major public debut for San Francisco AI company
+  Источники: Yahoo Finance, The Guardian, Al Jazeera, ABC7 Bay Area, Forbes, The Hill, LiveNOW from FOX, Crypto Briefing
+
+[E18] 2026-06-08 … 2026-06-09 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI Confirms Confidential IPO Filing, Keeps Timing Open
+  Другие заголовки: OpenAI Confirms Confidential IPO Filing, With Big Stakes for the AI Boom
+  Источники: Yahoo Finance, Decrypt, CNET
+
+[E19] 2026-06-08 … 2026-06-09 | источников: 3 | публикаций: 3
+  Заголовок: ‘We Expect It to Leak, So We’re Just Announcing It’: OpenAI Files Confidentially for IPO
+  Другие заголовки: ‘We expect it to leak so we’re just announcing it’: OpenAI files confidential SEC paperwork for IPO | OpenAI Files a Confidential S-1: “We Expect It to Leak”
+  Источники: Gizmodo, Fortune, Pasquale Pillitteri
+
+[E21] 2026-06-08 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI confidentially files for IPO, prepping Wall Street for mega AI debut
+  Другие заголовки: OpenAI Confidentially Files for IPO, Joining Anthropic in Race to Wall Street | OpenAI files to go public in blockbuster Wall Street listing
+  Источники: CNBC, ADWEEK, Financial Times
+
+[E47] 2026-06-08 … 2026-06-09 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI confidentially files for IPO, but says it 'may be a while' before it goes public
+  Другие заголовки: OpenAI IPO: After Anthropic, world's most valuable AI startup files to go public, but Altman says ‘it may be a while..’
+  Источники: Business Insider, Livemint
+
+[E142] 2026-08-10 | источников: 1 | публикаций: 1
+  Заголовок: OpenAI Pays Out $7 Billion to Staff in Buyback as IPO Filing Looms
+  Источники: Briefs Finance
+  Числа в заголовках: $7 Billion
+
+  … ещё 31 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Сроки и планы (показано 12 из 86) ===
+
+[E03] 2026-04-06 … 2026-04-08 | источников: 9 | публикаций: 9
+  Заголовок: OpenAI CFO raises concerns over Sam Altman's 2026 IPO plans: Report
+  Другие заголовки: OpenAI CFO reportedly questions Altman’s $600 billion spending and 2026 IPO timeline | OpenAI IPO: CFO Reportedly Flags 2026 Timeline As Aggressive In Rift With CEO Sam Altman | OpenAI having money problems? CFO flags IPO risk, Sam Altman ignores
+  Источники: The Hindu, Notebookcheck, Stocktwits, India Today, Business Post, The Economic Times, Mathrubhumi English, Free Press Journal
+  Числа в заголовках: $600 billion
+
+[E11] 2026-04-27 … 2026-04-28 | источников: 4 | публикаций: 4
+  Заголовок: OpenAI falls short of revenue and user targets as it races toward IPO, WSJ reports
+  Другие заголовки: OpenAI Misses Key Revenue, User Targets in High-Stakes Sprint Toward IPO | OpenAI's Reported Missed Revenue Targets Are Spooking Investors Ahead of Its Rumored $1 Trillion IPO | OpenAI misses revenue and user growth targets ahead of IPO
+  Источники: Reuters, WSJ, Inc.com, Quartz
+  Числа в заголовках: $1
+
+[E01] 2026-06-25 … 2026-06-26 | источников: 19 | публикаций: 22
+  Заголовок: OpenAI leans toward waiting until next year for IPO, NYT reports
+  Другие заголовки: OpenAI Mulls Delaying IPO Until 2027: Report | OpenAI May Delay Its IPO To 2027, Report Says | OpenAI considers delaying its IPO until next year, report says
+  Источники: Bloomberg.com, Yahoo Finance, Livemint, Reuters, Investor's Business Daily, Forbes, CBS News, The Business Times
+  Числа в заголовках: 12%; $1
+
+[E17] 2026-06-25 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI Could Reportedly Delay IPO After SpaceX Scare
+  Источники: Yahoo Finance, Mitrade, BeInCrypto
+
+[E12] 2026-06-26 … 2026-06-29 | источников: 3 | публикаций: 4
+  Заголовок: OpenAI’s IPO Delay Could Be the Biggest Warning Yet for AI Investors
+  Другие заголовки: Is OpenAI’s IPO Delay a Warning for AI Investors?
+  Источники: Yahoo Finance, 24/7 Wall St., MarketBeat
+
+[E08] 2026-08-13 … 2026-08-14 | источников: 4 | публикаций: 4
+  Заголовок: OpenAI’s Annualized Revenue Tops $40 Billion Ahead of IPO
+  Другие заголовки: OpenAI Reportedly Surpasses $40B Revenue Run Rate As AI Giants Accelerate IPO Timelines | OpenAI’s Revenue Run Rate Tops $40 Billion as IPO Nears | OpenAI Annual Revenue Tops $40 Billion, But IPO Window Remains Closed
+  Источники: Bloomberg.com, TradingView, PYMNTS.com, TradingKey
+  Числа в заголовках: $40 Billion; $40
+
+[E15] 2026-08-20 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI CFO Sarah Friar says IPO is coming in 2027
+  Другие заголовки: OpenAI CFO Sarah Friar announces IPO plans for 2027 | OpenAI 2027 IPO: CFO Sarah Friar Commits, Safety Costs 20% of Compute
+  Источники: Quartz, Crypto Briefing, Machine Brief
+  Числа в заголовках: 20%
+
+[E14] 2026-08-24 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI’s CFO Just Told Employees the IPO Is Coming in 2027 or Sooner
+  Другие заголовки: OpenAI CFO Tells Staff IPO Is Coming in 2027 or Sooner, Framing Listing as 'Another Fundraise'
+  Источники: 24/7 Wall St., BigGo Finance, Yahoo Finance
+
+[E04] 2026-08-25 … 2026-08-26 | источников: 6 | публикаций: 6
+  Заголовок: OpenAI Data Center Chief Exits as Executive Exodus Intensifies Before IPO
+  Другие заголовки: OpenAI’s Data-Center Chief Has Reportedly Left — Executive Exodus Grows Ahead Of Planned IPO | OpenAI data center chief exits as 4 executives leave ahead of 2027 IPO | OpenAI Loses Data Center Executive as Leadership Exits Mount Ahead of IPO
+  Источники: BigGo Finance, Yahoo Finance, Investing.com, Mezha.net, Cybernews, Chosunbiz
+
+[E29] 2026-08-25 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI's IPO Won't Likely Happen Until 2027. Here's Why That's the Right Call.
+  Источники: Yahoo Finance, The Motley Fool
+
+[E13] 2026-08-27 … 2026-08-28 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI introduces ChatGPT Ads to India ahead of planned IPO
+  Другие заголовки: ChatGPT ads arrive in India as OpenAI targets Free, Go users in major revenue push ahead of IPO | OpenAI launches ChatGPT ads in India ahead of 2027 IPO
+  Источники: afaqs!, Business Today, Quartz India
+
+[E28] 2026-08-27 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI Is Reportedly Targeting an IPO Debut Above $1 Trillion. Should Investors Watch Sam Altman's Path to Public Markets?
+  Источники: Yahoo Finance, The Motley Fool
+  Числа в заголовках: $1
+
+  … ещё 74 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Оценка и капитал (показано 12 из 46) ===
+
+[E23] 2026-03-31 … 2026-04-01 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI valued at $852 billion in latest funding round ahead of IPO
+  Другие заголовки: OpenAI closes record-breaking $122 billion funding round as anticipation builds for IPO | OpenAI raises $122 billion in record funding round, IPO plans expected
+  Источники: Yahoo Finance, CNBC, The American Bazaar
+  Числа в заголовках: $852 billion; $122 billion
+
+[E66] 2026-05-11 … 2026-05-13 | источников: 1 | публикаций: 2
+  Заголовок: 3-minute Guide: How to Subscribe to the Bitget IPO Prime Project—OpenAI (preOPAI)
+  Другие заголовки: OpenAI (preOPAI) valuation report: The second project on Bitget IPO Prime
+  Источники: Bitget
+
+[E55] 2026-05-27 … 2026-05-28 | источников: 2 | публикаций: 2
+  Заголовок: Anthropic surpasses OpenAI in annual revenue — and both are heading for IPO
+  Другие заголовки: Anthropic Pre-IPO Valuation of 965 Billion Surpasses OpenAI for the First Time. Both Valuation and Annualized Revenue Overtaken, What Are OpenAI's IPO Odds?
+  Источники: Gagadget.com, TradingKey
+  Числа в заголовках: 965 Billion
+
+[E26] 2026-06-08 … 2026-06-11 | источников: 2 | публикаций: 3
+  Заголовок: OpenAI IPO 2026 Guide: Date, Expected Valuation, and How to Invest in ChatGPT
+  Другие заголовки: OpenAI IPO 2026: Expected Date, Valuation and How to Trade | OpenAI IPO 2026: Date, Valuation and How to Trade
+  Источники: ThinkMarkets, Zacks Investment Research
+
+[E48] 2026-06-09 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI files for IPO - here’s what investors need to know
+  Другие заголовки: OpenAI IPO: Date, share price, valuation, timing and all details investors need to know
+  Источники: CNBC, The Economic Times
+
+[E39] 2026-07-04 | источников: 2 | публикаций: 2
+  Заголовок: ChatGPT-Maker OpenAI Is Headed for a $1 Trillion IPO. The Biggest Winner Could Be Microsoft Stock.
+  Источники: The Motley Fool, Yahoo Finance
+  Числа в заголовках: $1
+
+[E110] 2026-08-19 | источников: 1 | публикаций: 1
+  Заголовок: Anthropic Just Doubled OpenAI’s Revenue. Is Its $2 Trillion IPO Getting Too Much Hype?
+  Источники: 24/7 Wall St.
+  Числа в заголовках: $2
+
+[E92] 2026-08-21 | источников: 1 | публикаций: 1
+  Заголовок: OpenAI IPO pause raises questions about Anthropic’s public offering plans
+  Источники: Crypto Briefing
+
+[E87] 2026-08-23 | источников: 1 | публикаций: 1
+  Заголовок: Anthropic Eyes $2 Trillion IPO To Top SpaceX Record With $100 Billion Haul as OpenAI Rival Goes Public
+  Источники: International Business Times UK
+  Числа в заголовках: $2; $100 Billion
+
+[E30] 2026-08-24 | источников: 2 | публикаций: 2
+  Заголовок: SpaceX Raised $86 Billion and OpenAI Is Next. This ETF Owns the IPO Class of 2026
+  Источники: Yahoo Finance, 24/7 Wall St.
+  Числа в заголовках: $86 Billion
+
+[E75] 2026-08-29 | источников: 1 | публикаций: 1
+  Заголовок: OpenAI’s Potential IPO Could Put a Trillion-Dollar Value on the Future of AI
+  Источники: Share Talk
+
+[E25] 2026-08-31 | источников: 2 | публикаций: 3
+  Заголовок: Sam Altman's “Last Resort” Just Became a $1 Billion Business. What It Means for OpenAI's IPO.
+  Другие заголовки: Sam Altman's OpenAI Just Completed a $7 Billion Share Sale as It Eyes a Trillion-Dollar IPO. What Would That Valuation Mean for Investors?
+  Источники: The Motley Fool, Yahoo Finance
+  Числа в заголовках: $1 Billion; $7 Billion
+
+  … ещё 34 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Структура и суды (показано 4 из 4) ===
+
+[E381] 2026-05-21 | источников: 1 | публикаций: 1
+  Заголовок: OpenAI Faces IPO Challenges Even After Court Victory Over Musk
+  Источники: Bloomberg.com
+
+[E174] 2026-07-12 | источников: 1 | публикаций: 1
+  Заголовок: OpenAI CEO Altman Accuses Elon Musk Of Wooing Investors With Space-Data Center Hype As SPCX Stock Nears Post-IPO Low
+  Источники: TradingView
+
+[E163] 2026-07-17 | источников: 1 | публикаций: 1
+  Заголовок: How Apple’s big lawsuit could disrupt OpenAI’s IPO plans
+  Источники: TechCrunch
+
+[E158] 2026-07-23 | источников: 1 | публикаций: 1
+  Заголовок: OpenAI’s July ups and downs: GPT Health rollout, hot IPO anticipation offset by rogue AI hacking, medical misconduct lawsuit
+  Источники: HealthExec
+
+
+=== ТЕМА: Конкуренты (показано 12 из 115) ===
+
+[E68] 2026-04-20 … 2026-04-22 | источников: 1 | публикаций: 2
+  Заголовок: OpenAI, Anthropic Highlight Revenue Gains as IPO Hype Builds
+  Источники: Morningstar
+
+[E60] 2026-05-11 | источников: 2 | публикаций: 2
+  Заголовок: Anthropic and OpenAI, have severed the logic of the pre-IPO token market
+  Другие заголовки: Anthropic and OpenAI Disavow Unauthorized Stock Sales, Shaking Pre-IPO Token Market
+  Источники: Binance, KuCoin
+
+[E54] 2026-05-28 … 2026-05-29 | источников: 2 | публикаций: 2
+  Заголовок: Anthropic debuts flagship Claude Opus 4.8 AI model as IPO race with OpenAI heats up
+  Другие заголовки: Anthropic drops new Claude model as OpenAI IPO race heats up
+  Источники: Yahoo Finance, TheStreet
+
+[E10] 2026-06-08 … 2026-06-09 | источников: 4 | публикаций: 4
+  Заголовок: Perplexity plans IPO in 2028 regardless of what happens to Anthropic or OpenAI, CEO tells CNBC
+  Другие заголовки: Perplexity plans 2028 IPO regardless of Anthropic or OpenAI listings, CNBC reports | Perplexity CEO Cheers OpenAI/Anthropic Listings, Plans 2028 IPO
+  Источники: CNBC, Reuters, Yahoo Finance, PYMNTS.com
+
+[E46] 2026-06-10 | источников: 2 | публикаций: 2
+  Заголовок: Выдержит ли рынок три мега-IPO: SpaceX, Anthropic и OpenAI? 10.06.2026
+  Другие заголовки: Три мега-IPO за один месяц: поглотит ли рынок SpaceX, OpenAI и Anthropic?
+  Источники: Финам, Хабр
+
+[E42] 2026-06-29 … 2026-06-30 | источников: 2 | публикаций: 2
+  Заголовок: STARTRADER Launches Pre-IPO Trading Products for OpenAI and Anthropic
+  Другие заголовки: STARTRADER Debuts Pre-IPO CFD Trading for AI Giants OpenAI and Anthropic
+  Источники: Yahoo Finance, FF News
+
+[E91] 2026-08-21 | источников: 1 | публикаций: 1
+  Заголовок: Anthropic's IPO could come sooner than you think — likely beating OpenAI to the punch
+  Источники: Yahoo Finance
+
+[E88] 2026-08-22 | источников: 1 | публикаций: 1
+  Заголовок: IPO Fever Heats Up for OpenAI and Anthropic
+  Источники: The Motley Fool
+
+[E89] 2026-08-22 | источников: 1 | публикаций: 1
+  Заголовок: Anthropic Emerges as IPO Frontrunner as OpenAI Stalls [Global Morning Briefing]
+  Источники: Seoul Economic Daily
+
+[E84] 2026-08-24 | источников: 1 | публикаций: 1
+  Заголовок: AI: Anthropic’s mega-IPO Aims Past SpaceXAI & OpenAI. AI-RTZ #1188
+  Источники: AI: Reset to Zero
+
+[E86] 2026-08-24 | источников: 1 | публикаций: 1
+  Заголовок: LYNX IPO News - IPO Winners & Losers: Anthropic’s Mega IPO, OpenAI Steps Back, and AI Infra Cracks
+  Источники: Renaissance Capital
+
+[E70] 2026-08-31 | источников: 1 | публикаций: 1
+  Заголовок: AI IPO pipeline: Will OpenAI and Anthropic lead the next wave?
+  Источники: Fox Business
+
+  … ещё 103 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Прочее (показано 12 из 181) ===
+
+[E22] 2026-04-08 … 2026-04-09 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI will allocate IPO shares to retail investors as it preps for debut, CFO says
+  Другие заголовки: OpenAI will reserve portion of IPO shares for retail investors, CFO tells CNBC
+  Источники: CNBC, Reuters, The Hindu
+
+[E07] 2026-05-12 … 2026-05-13 | источников: 5 | публикаций: 5
+  Заголовок: Sam Altman's personal investments face political scrutiny ahead of OpenAI's planned IPO
+  Другие заголовки: OpenAI’s Altman under scrutiny amid trial, IPO plans | Why the US is investigating Sam Altman's business ties ahead of OpenAI's IPO | OpenAI CEO Sam Altman under investigation over business deals ahead of IPO
+  Источники: The Decoder, Semafor, en.ain.ua, CNBC TV18, WSJ
+
+[E20] 2026-06-09 | источников: 3 | публикаций: 3
+  Заголовок: Компания OpenAI подала заявку на IPO
+  Другие заголовки: OpenAI подала заявку на IPO | OpenAI готовится к IPO: компания подала заявку на выход на публичный рынок
+  Источники: Meduza, Forbes.kz, Мінфін
+
+[E37] 2026-07-09 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI Faces Another Blow On Road To IPO: Ailment Forces AGI Chief Fidji Simo To Leave After Less Than A Year
+  Источники: Stocktwits, Yahoo Finance
+
+[E35] 2026-07-10 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI power consolidates under co-founder Greg Brockman ahead of prospective IPO
+  Другие заголовки: OpenAI Puts Co-Founder Greg Brockman In Charge Of Key Projects Ahead Of Potential IPO
+  Источники: CNBC, Stocktwits
+
+[E16] 2026-07-21 … 2026-07-22 | источников: 3 | публикаций: 3
+  Заголовок: OpenAI adds two bank CEOs to its board as IPO signals grow stronger
+  Другие заголовки: OpenAI adds Nubank and BNY CEOs to board ahead of IPO | OpenAI Adds Two Bank CEOs to Its Board Ahead of Its IPO
+  Источники: Startup Fortune, Quartz, Business Model Analyst
+
+[E34] 2026-08-01 … 2026-08-03 | источников: 2 | публикаций: 2
+  Заголовок: Amazon completes $50 billion OpenAI investment as ChatGPT maker nears IPO
+  Другие заголовки: Amazon Completes $50 Billion Investment in OpenAI Ahead of Planned Public Listing
+  Источники: The Economic Times, CXO Digitalpulse
+  Числа в заголовках: $50 billion; $50 Billion
+
+[E05] 2026-08-10 … 2026-08-11 | источников: 5 | публикаций: 5
+  Заголовок: OpenAI wraps $7 billion share sale ahead of potential IPO
+  Другие заголовки: OpenAI Concludes $7 Billion Share Buyback Ahead of Potential IPO: Report | OpenAI steps up IPO plans after completing $7 billion share sale | OpenAI lets employees cash out $7 billion as IPO plans remain uncertain
+  Источники: CNBC, Benzinga, 디지털투데이, CTech, Livemint
+  Числа в заголовках: $7 billion; $7 Billion
+
+[E32] 2026-08-12 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI Faces Another Exit: Sam Altman's Close Aide Quits Amid IPO Buzz
+  Другие заголовки: OpenAI Marks Another Executive Exit: Sam Altman's Close Aide Brad Lightcap Leaves Amid IPO Buzz
+  Источники: NDTV, Mashable India
+
+[E09] 2026-08-14 | источников: 4 | публикаций: 4
+  Заголовок: Выручка OpenAI превысила $40 млрд перед IPO
+  Другие заголовки: Годовая выручка OpenAI превысила $40 млрд накануне IPO | Выручка OpenAI превысила $40 млрд перед IPO — с конца 2025-го компания нарастила доходы вдвое | Автор ChatGPT готовится к IPO: годовая выручка OpenAI достигла рекордных $40 млрд
+  Источники: Ведомости, Inc. Russia, rb.ru, Delo.ua
+  Числа в заголовках: $40 млрд
+
+[E31] 2026-08-19 … 2026-08-20 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI CFO Reveals How Soon the IPO Could Actually Land
+  Источники: Yahoo Finance, BeInCrypto
+
+[E27] 2026-08-31 | источников: 2 | публикаций: 2
+  Заголовок: OpenAI's ad business hits $1B run rate ahead of expected IPO
+  Другие заголовки: OpenAI’s ChatGPT Ad Business Reaches $1 Billion Run Rate as IPO Looms
+  Источники: Dealroom, citybiz
+  Числа в заголовках: $1; $1 Billion
+
+  … ещё 169 событий этой темы не показаны (есть в JSON-отчёте)
+

@@ -1,0 +1,296 @@
+ЗАДАЧА
+Ты помогаешь сделать смысловую выжимку по автоматически собранным публикациям.
+Ниже: паспорт прогноза, блок «достаточность данных», события по темам и (если есть) ручные материалы.
+Публикации об одном событии скрипт склеил автоматически; склейка неидеальна, поэтому один сюжет
+может быть разбит на несколько событий внутри темы или повторяться на разных языках.
+
+ПРАВИЛА (обязательные)
+1. Используй только данные из этого файла. Свои знания о теме не добавляй.
+2. Каждое утверждение сопровождай ссылкой на событие в квадратных скобках, например [E03].
+3. Помечай тип каждого утверждения: ФАКТ, ЗАЯВЛЕНИЕ (укажи, чьё), МНЕНИЕ, ПРОГНОЗ.
+4. Если событие подтверждено только заголовками, пиши «по заголовку» и не додумывай подробности.
+5. Не придумывай числа. Числа найдены скриптом автоматически: сверяй их с заголовком события.
+6. Если источники противоречат друг другу, покажи оба варианта.
+7. Ссылок на статьи в этом файле нет, открывать их не нужно.
+8. Блок «достаточность данных» построен на совпадении слов из паспорта и не доказывает факт: скрипт не
+   отличает «выполнено» от «планируется». Проверь приведённые предложения: если они говорят о планах,
+   ожиданиях или прошлых демонстрациях, а не о выполнении пункта, так и напиши.
+   Пункты со статусом «найдено только в сторонних источниках, не засчитано» не считай подтверждёнными:
+   пиши «косвенные признаки» или «данных нет».
+9. Блок «оценки рынков прогнозов» это мнения участников рынка. Используй их только как ориентир для
+   сравнения, не как свидетельство.
+10. Первоисточники (документы регуляторов, официальные страницы, расписание запусков) важнее пересказов
+    в СМИ. При расхождении покажи оба варианта. Даты в расписании запусков переносятся.
+11. Блок «динамика тем по месяцам» посчитан скриптом по заголовкам. Утверждения о росте или падении
+    темы основывай на нём (ссылайся как [динамика тем]), сравнивай доли, а не только штуки, и не делай
+    вывода при пометке «мало данных». Числа в этом блоке не пересчитывай и не придумывай.
+12. Блок «словарь тем: частые слова» служебный: он нужен для настройки паспорта, не используй его
+    как факты о теме.
+
+ФОРМАТ ОТВЕТА
+1. Хронология по темам: дата, что произошло, метка, ссылка [E..]. Внутри темы объединяй события одного сюжета.
+2. Что данные говорят по главному вопросу: по каждому пункту критерия разрешения написать «подтверждено в данных», «косвенные признаки» или «данных нет».
+3. Противоречия и неясности.
+4. Чего не хватает и какие первоисточники стоит проверить отдельно.
+
+================================================================
+РЕЖИМ «НА ДАТУ»: данные собраны на дату 2026-09-30; всё позже этой даты отсечено.
+Правило: не используй знания о событиях после этой даты, даже если они тебе известны. Оценивай только по данным ниже.
+Отсечено по as_of: 7 (из них без даты: 0).
+Полные тексты статей не загружались (в них могли быть правки после даты as_of).
+================================================================
+ПАСПОРТ ПРОГНОЗА
+forecast_question: Получат ли демократы большинство (не менее 218 мест) в Палате представителей США по итогам выборов 3 ноября 2026 года?
+resolution_criterion: ДА, если по результатам выборов 3 ноября 2026 года Демократическая партия получит не менее 218 мест из 435 в Палате представителей США согласно подсчёту Associated Press. Иначе НЕТ.
+deadline: 2026-11-30
+geography: США; источники на английском и русском
+subject: US House midterm elections 2026
+verification_source: Associated Press, clerk.house.gov
+
+================================================================
+ДИНАМИКА ТЕМ ПО МЕСЯЦАМ (подсчёт скриптом по заголовкам публикаций; не по текстам)
+Период: 2026-04-03 … 2026-09-30; половины делятся по дате 2026-07-02.
+Публикация может входить в несколько тем; повторы одного сюжета не склеены, число публикаций не равно числу сюжетов. Доля считается от всех собранных публикаций за ту же половину периода.
+Без даты: 0; вне периода: 0.
+Тема | 2026-04 | 2026-05 | 2026-06 | 2026-07 | 2026-08 | 2026-09 | 1-я половина (шт., доля) | 2-я половина (шт., доля) | пометка
+Опросы | 8 | 6 | 6 | 6 | 4 | 34 | 20, 15.5% | 44, 15.9% | 
+Округа и карты | 13 | 22 | 10 | 7 | 9 | 7 | 45, 34.9% | 23, 8.3% | 
+Кандидаты и уходы | 1 | 1 | 0 | 0 | 1 | 0 | 2, 1.6% | 1, 0.4% | мало данных
+Деньги | 0 | 0 | 0 | 1 | 0 | 0 | 0, 0.0% | 1, 0.4% | мало данных
+Экономика | 3 | 1 | 0 | 0 | 0 | 1 | 4, 3.1% | 1, 0.4% | 
+Всего публикаций | 52 | 45 | 32 | 49 | 60 | 167 | 129 | 276 |
+Оговорка: данные собраны Google News окнами по датам, GDELT и RSS. RSS отдаёт только свежие записи, поэтому рост в последних месяцах может быть эффектом источников. Для выводов о росте сравнивай доли, а не только штуки, и не делай вывода при пометке «мало данных».
+
+================================================================
+СЛОВАРЬ ТЕМ: ЧАСТЫЕ СЛОВА В СОБЫТИЯХ БЕЗ ТЕМЫ «Прочее» (служебный блок для настройки паспорта; событий без темы: 225; слово считается один раз на событие)
+Слова: trump (53); senate (19); election (16); control (14); polls (14); republican (12); lead (12); ahead (11); chances (11); races (9); democratic (9); iran (8); days (7); voters (7); look (6); flip (6); hope (6); lose (6); face (6); трампа (6); convention (6); november (6); cook (5); democrat (5); losing (5)
+Пары слов: iran war (6); win control (4); political report (4); cook political (4); lead points (4); can win (4); chances flipping (4); mike johnson (3); speaker mike (3); polls show (3); races toward (2); shifts races (2); warning signs (2); third time (2); impeach trump (2)
+
+================================================================
+ЗАПРОСЫ, ПО КОТОРЫМ СОБРАНЫ ДАННЫЕ
+- основной (en): (House) (midterms OR midterm elections) (Democrats OR Republicans) (majority OR forecast OR "generic ballot") | Google News: 254 (новых 254), GDELT: 0 (новых 0)
+- опросы (en): ("generic ballot" OR "generic congressional ballot") (poll OR polling) | Google News: 57 (новых 28), GDELT: 67 (новых 67)
+- округа (en): (redistricting OR "House seats" OR "battleground districts") (2026 midterms) | Google News: 70 (новых 47), GDELT: 0 (новых 0)
+- русский (ru): (промежуточные выборы) (Палата представителей) (демократы OR республиканцы) | Google News: 16 (новых 16), GDELT: 0 (новых 0)
+
+================================================================
+СОБЫТИЯ ИЗ НОВОСТЕЙ (период 180 дн.; показано 42 из 331: до 12 на тему по числу источников и все события из блока достаточности; остальные есть в JSON-отчёте)
+
+=== ТЕМА: Опросы (показано 12 из 44) ===
+
+[E04] 2026-04-21 … 2026-04-24 | источников: 5 | публикаций: 5
+  Заголовок: Virginia voters approve Democrats' redistricting plan, giving the party a midterm election boost
+  Другие заголовки: Virginia redistricting vote results: Virginia election results include approval of plan that could help Democrats in 2026 midterms | Virginia approves redistricting measure, boosting Democrats' hopes for midterms | Virginia redistricting vote could boost Democrats in US midterms
+  Источники: NBC News, ABC7 Chicago, BBC, France 24, LSE Blogs
+
+[E11] 2026-04-29 | источников: 3 | публикаций: 3
+  Заголовок: Democrats hold 10-point edge over Republicans ahead of midterm elections: Poll
+  Другие заголовки: April 2026 National Poll: Democrats Hold 10-Point Midterm Advantage over Republicans | Democrats hold a huge edge over Republicans in polling ahead of the midterms
+  Источники: The Hill, - Emerson Polling, The Independent
+
+[E25] 2026-07-31 | источников: 1 | публикаций: 2
+  Заголовок: Midterm poll shows Democrats with advantage on generic midterm ballot
+  Другие заголовки: Midterm poll shows Democrats with advantage on generic ballot
+  Источники: Scripps News
+
+[E16] 2026-08-20 | источников: 2 | публикаций: 2
+  Заголовок: GOP trails Democrats by 8 points on congressional ballot in new poll
+  Другие заголовки: August 2026 National Poll: Democrats Lead Congressional Ballot by Eight Points; Rubio Outperforms Vance on 2028 Ballot Tests
+  Источники: The Hill, - Emerson Polling
+
+[E02] 2026-09-23 | источников: 15 | публикаций: 15
+  Заголовок: Democrats open 12 - point lead for Congress in new poll as Trump disapproval hits 59 %
+  Источники: okcfox.com, kcby.com, newschannel9.com, abc3340.com, wpde.com, katu.com, kpic.com, cbs6albany.com
+  Числа в заголовках: 59 %
+  Ссылка: https://okcfox.com/news/nation-world/democrats-open-12-point-lead-for-congress-in-new-poll-as-trump-disapproval-hits-59
+
+[E15] 2026-09-24 | источников: 2 | публикаций: 2
+  Заголовок: September 2026 National Poll: Democrats with 11-Point Congressional Midterm Ballot Advantage
+  Другие заголовки: Democrats hold 11-point lead over GOP on congressional ballot: Poll
+  Источники: - Emerson Polling, The Hill
+
+[E55] 2026-09-24 | источников: 1 | публикаций: 1
+  Заголовок: Democrats Take Double-Digit Poll Lead 40 Days Out From Midterms
+  Источники: Newsweek
+
+[E48] 2026-09-25 | источников: 1 | публикаций: 1
+  Заголовок: Inside NBC News’ polling averages: Democrats enjoy biggest lead yet in the race for Congress
+  Источники: NBC News
+
+[E12] 2026-09-28 | источников: 2 | публикаций: 2
+  Заголовок: Rasmussen Poll: GOP Cuts Democrats' House Lead to 5 Points
+  Источники: Yahoo, Newsmax
+
+[E30] 2026-09-29 | источников: 1 | публикаций: 1
+  Заголовок: New Major Polls Show Democrats With Huge Generic Ballot Lead In Midterm
+  Источники: nationalmemo.com
+  Ссылка: https://www.nationalmemo.com/democrats-lead-generic-ballot-2026
+
+[E32] 2026-09-29 | источников: 1 | публикаций: 1
+  Заголовок: Republicans trail Democrats by 12 points in battle for House: Poll
+  Источники: The Hill
+
+[E29] 2026-09-30 | источников: 1 | публикаций: 1
+  Заголовок: More than half of voters want Democrats in Congress. But a new poll reveals a problem.
+  Источники: NJ.com
+
+  … ещё 32 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Округа и карты (показано 12 из 56) ===
+
+[E22] 2026-04-29 | источников: 2 | публикаций: 2
+  Заголовок: Florida legislature approves new congressional map intended to boost Republicans in midterms
+  Другие заголовки: Florida Republicans approve congressional map aimed at flipping four Democratic seats
+  Источники: PBS, Reuters
+
+[E21] 2026-05-26 | источников: 2 | публикаций: 2
+  Заголовок: Federal court blocks Alabama plan for new congressional districts that could help Republicans
+  Другие заголовки: Federal court blocks Alabama’s midterm gerrymandering plan, a blow for Republicans
+  Источники: PBS, Politico
+
+[E06] 2026-05-28 … 2026-05-30 | источников: 4 | публикаций: 4
+  Заголовок: Louisiana congressional map boosting Republicans nears final passage
+  Другие заголовки: Louisiana approves new US House map eliminating Democratic majority-Black seat | Louisiana approves new congressional map that could allow Republicans to pick up a seat, eliminates 1 majority Black district | Louisiana lawmakers pass congressional map favouring Republicans
+  Источники: Louisiana Illuminator, Reuters, ABC News - Breaking News, Latest News and Videos, Al Jazeera
+
+[E19] 2026-06-10 | источников: 2 | публикаций: 2
+  Заголовок: Florida to use US House districts drawn by Republicans for midterm elections
+  Другие заголовки: Florida court allows use of new US House districts drawn by Republicans for midterm elections
+  Источники: The Guardian, WESH
+
+[E05] 2026-07-27 … 2026-07-31 | источников: 4 | публикаций: 4
+  Заголовок: The 2026 House Map is No More Favorable to Republicans than the 2018 Map was - Sabato's Crystal Ball
+  Другие заголовки: Thirteen House Rating Changes Toward Democrats as Seat-by-Seat Assessment Better Aligns with Our November Expectations - Sabato's Crystal Ball | Ossoff reelection bid, 5 House seats move toward Democrats: Sabato’s Crystal Ball | Republicans Losing Ground In 14 Races As Midterms Approach: Sabato’s Crystal Ball
+  Источники: Center For Politics, The Center for Politics at UVA, The Hill, Newsweek
+
+[E18] 2026-08-04 | источников: 2 | публикаций: 2
+  Заголовок: Democrats put redistricting amendment on Maryland’s midterm ballot
+  Другие заголовки: Maryland Democrats pass redistricting amendment that could target lone Republican House seat — if voters approve
+  Источники: NBC News, New York Post
+
+[E10] 2026-08-19 | источников: 3 | публикаций: 3
+  Заголовок: Democrats declare victory after tight special election in Trump+18 state House district
+  Другие заголовки: Democrats declare flip in PA House special election | Democrats declare victory in razor-close Butler County state House special election
+  Источники: Pennsylvania Capital-Star, Spotlight PA, WHYY
+
+[E119] 2026-09-08 | источников: 1 | публикаций: 1
+  Заголовок: Missouri Supreme Court Blocks Republican Redistricting Map Before November Midterms
+  Источники: Mezha.net
+
+[E107] 2026-09-09 | источников: 1 | публикаций: 1
+  Заголовок: Courts issue conflicting rulings on Missouri's Republican-drawn congressional map
+  Источники: Reuters
+
+[E103] 2026-09-10 | источников: 1 | публикаций: 1
+  Заголовок: US supreme court again rejects Missouri maps drawn to boost Republicans in midterms
+  Источники: The Guardian
+
+[E80] 2026-09-17 | источников: 1 | публикаций: 1
+  Заголовок: Republicans Reel on the Midterm Map as Deep-Red Areas Come Into Play
+  Источники: The New York Times
+
+[E65] 2026-09-22 | источников: 1 | публикаций: 1
+  Заголовок: The GOP Incredible Shrinking Senate Map
+  Источники: thenation.com
+  Ссылка: https://www.thenation.com/article/politics/republicans-senate-2026-midterms/
+
+  … ещё 44 событий этой темы не показаны (есть в JSON-отчёте)
+
+
+=== ТЕМА: Кандидаты и уходы (показано 2 из 2) ===
+
+[E255] 2026-05-27 | источников: 1 | публикаций: 1
+  Заголовок: Trump is getting the Republican candidates he wants, but can he win in the midterms?
+  Источники: PBS
+
+[E164] 2026-08-12 | источников: 1 | публикаций: 1
+  Заголовок: US Primary Election Results 2026 LIVE: Record Number of Women File to Run for US House Seats in 2026 Midterms, Driven Largely by Democratic Candidates | What We Know
+  Источники: The Sunday Guardian
+
+
+=== ТЕМА: Экономика (показано 4 из 4) ===
+
+[E303] 2026-04-28 | источников: 1 | публикаций: 1
+  Заголовок: Democrats see bright spot in economy ahead of midterms
+  Источники: The Hill
+
+[E305] 2026-04-28 | источников: 1 | публикаций: 1
+  Заголовок: Polls, gas prices have Democrats up and GOP down on midterms
+  Источники: The Hill
+
+[E257] 2026-05-27 | источников: 1 | публикаций: 1
+  Заголовок: Republicans stare down inflation abyss with midterms fast approaching
+  Источники: CNBC
+
+[E51] 2026-09-25 | источников: 1 | публикаций: 1
+  Заголовок: GOP slams Democrats for socialist rise, but midterm voters care more about the economy
+  Источники: National News Desk
+
+
+=== ТЕМА: Прочее (показано 12 из 225) ===
+
+[E23] 2026-04-16 … 2026-04-17 | источников: 2 | публикаций: 2
+  Заголовок: Democrat Analilia Mejia wins NJ's special congressional election to fill Gov. Mikie Sherrill's House seat
+  Другие заголовки: Progressive Democrat Analilia Mejia wins New Jersey special election for US House
+  Источники: ABC7 New York, The Guardian
+
+[E20] 2026-06-03 | источников: 2 | публикаций: 2
+  Заголовок: National Democrats aim to flip 12 Texas House seats under newly expanded target list
+  Другие заголовки: National Democrats add 12 Republican Texas House seats to list of targets for midterm elections
+  Источники: The Texas Tribune, KVUE
+
+[E24] 2026-08-04 … 2026-08-05 | источников: 1 | публикаций: 2
+  Заголовок: Virginia Democrats to pick nominees in House seats they hope to flip in midterms
+  Другие заголовки: Virginia Democrats pick establishment nominees for 2 House seats they hope to flip
+  Источники: PBS
+
+[E17] 2026-08-18 | источников: 2 | публикаций: 2
+  Заголовок: House Speaker Says Republicans Will Defy History in Midterms
+  Другие заголовки: Speaker Mike Johnson tells Fox News Digital House Republicans will ‘defy’ history in the midterm elections
+  Источники: theepochtimes.com, Fox News
+  Ссылка: https://www.theepochtimes.com/us/house-speaker-says-republicans-will-defy-history-in-midterms-6076525
+
+[E01] 2026-08-31 … 2026-09-01 | источников: 20 | публикаций: 20
+  Заголовок: Trump pushes back against data center rejection :  Let Data Reign
+  Источники: wsbt.com, foxrochester.com, mynews4.com, okcfox.com, fox23.com, news3lv.com, newschannel9.com, wset.com
+  Ссылка: https://wsbt.com/news/nation-world/president-trump-pushes-back-against-data-center-rejection-democrats-republicans-midterm-elections-let-data-reign
+
+[E03] 2026-09-01 | источников: 8 | публикаций: 8
+  Заголовок: Midterm elections hang on Trump economic agenda
+  Источники: fox11online.com, local21news.com, fox4beaumont.com, local12.com, cbs4local.com, wcyb.com, wset.com, ktul.com
+  Ссылка: https://fox11online.com/news/nation-world/midterm-elections-hang-on-president-trumps-economic-agenda-republicans-democrats-congress
+
+[E09] 2026-09-07 … 2026-09-08 | источников: 3 | публикаций: 3
+  Заголовок: Warning signs abound for Republicans as midterm campaign begins final sprint
+  Другие заголовки: Warning signs abound for Trump's Republicans as midterm campaign begins final sprint | Warning signs abound for Trump’s Republicans as midterm campaign begins final sprint
+  Источники: The Straits Times, Reuters, The Japan Times
+
+[E14] 2026-09-24 … 2026-09-25 | источников: 2 | публикаций: 2
+  Заголовок: Trump’s US ratings drop to new record low as Democrats become clear favourites in both chambers of Congress
+  Другие заголовки: Trump US ratings drop to new record low as Democrats become clear favourites in both chambers of Congress
+  Источники: The Conversation, theconversation.com
+  Ссылка: https://theconversation.com/trumps-us-ratings-drop-to-new-record-low-as-democrats-become-clear-favourites-in-both-chambers-of-congress-292769
+
+[E08] 2026-09-25 … 2026-09-28 | источников: 3 | публикаций: 3
+  Заголовок: Forecast shifts 15 House races toward Democrats as midterm outlook darkens for GOP
+  Другие заголовки: Cook shifts 15 US House races toward Democrats ahead of midterms | Forecast shifts 15 House races toward Democrats as GOP midterm outlook darkens
+  Источники: WBFF, سانا, Baltimore Sun
+
+[E13] 2026-09-25 … 2026-09-27 | источников: 2 | публикаций: 2
+  Заголовок: Democrats poised to win control in Congress, polls and analysts say
+  Другие заголовки: If Democrats Win Control of Congress in the Midterms, Will They Impeach Trump a Third Time?
+  Источники: USA Today, Common Dreams
+
+[E07] 2026-09-29 … 2026-09-30 | источников: 3 | публикаций: 3
+  Заголовок: Republicans look for late wins in Congress as midterm races tighten
+  Источники: upnorthlive.com, abc7amarillo.com, foxrochester.com
+  Ссылка: https://upnorthlive.com/news/connect-to-congress/republicans-look-for-late-wins-in-congress-as-midterm-races-tighten-election-day-stock-trading-data-centers-affordability-economy
+
+[E26] 2026-09-30 | источников: 1 | публикаций: 1
+  Заголовок: Trump Own Family Member Concedes Iran Could Cost Republicans the Midterm
+  Источники: newsweek.com
+  Ссылка: https://www.newsweek.com/trumps-own-family-member-concedes-iran-could-cost-republicans-the-midterms-12509466
+
+  … ещё 213 событий этой темы не показаны (есть в JSON-отчёте)
+
