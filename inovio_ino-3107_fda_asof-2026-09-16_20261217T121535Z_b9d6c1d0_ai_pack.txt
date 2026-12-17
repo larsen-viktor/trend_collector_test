@@ -1,0 +1,271 @@
+ЗАДАЧА
+Ты помогаешь сделать смысловую выжимку по автоматически собранным публикациям.
+Ниже: паспорт прогноза, блок «достаточность данных», события по темам и (если есть) ручные материалы.
+Публикации об одном событии скрипт склеил автоматически; склейка неидеальна, поэтому один сюжет
+может быть разбит на несколько событий внутри темы или повторяться на разных языках.
+
+ПРАВИЛА (обязательные)
+1. Используй только данные из этого файла. Свои знания о теме не добавляй.
+2. Каждое утверждение сопровождай ссылкой на событие в квадратных скобках, например [E03].
+3. Помечай тип каждого утверждения: ФАКТ, ЗАЯВЛЕНИЕ (укажи, чьё), МНЕНИЕ, ПРОГНОЗ.
+4. Если событие подтверждено только заголовками, пиши «по заголовку» и не додумывай подробности.
+5. Не придумывай числа. Числа найдены скриптом автоматически: сверяй их с заголовком события.
+6. Если источники противоречат друг другу, покажи оба варианта.
+7. Ссылок на статьи в этом файле нет, открывать их не нужно.
+8. Блок «достаточность данных» построен на совпадении слов из паспорта и не доказывает факт: скрипт не
+   отличает «выполнено» от «планируется». Проверь приведённые предложения: если они говорят о планах,
+   ожиданиях или прошлых демонстрациях, а не о выполнении пункта, так и напиши.
+   Пункты со статусом «найдено только в сторонних источниках, не засчитано» не считай подтверждёнными:
+   пиши «косвенные признаки» или «данных нет».
+9. Блок «оценки рынков прогнозов» это мнения участников рынка. Используй их только как ориентир для
+   сравнения, не как свидетельство.
+10. Первоисточники (документы регуляторов, официальные страницы, расписание запусков) важнее пересказов
+    в СМИ. При расхождении покажи оба варианта. Даты в расписании запусков переносятся.
+11. Блок «динамика тем по месяцам» посчитан скриптом по заголовкам. Утверждения о росте или падении
+    темы основывай на нём (ссылайся как [динамика тем]), сравнивай доли, а не только штуки, и не делай
+    вывода при пометке «мало данных». Числа в этом блоке не пересчитывай и не придумывай.
+12. Блок «словарь тем: частые слова» служебный: он нужен для настройки паспорта, не используй его
+    как факты о теме.
+
+ФОРМАТ ОТВЕТА
+1. Хронология по темам: дата, что произошло, метка, ссылка [E..]. Внутри темы объединяй события одного сюжета.
+2. Что данные говорят по главному вопросу: по каждому пункту критерия разрешения написать «подтверждено в данных», «косвенные признаки» или «данных нет».
+3. Противоречия и неясности.
+4. Чего не хватает и какие первоисточники стоит проверить отдельно.
+
+================================================================
+РЕЖИМ «НА ДАТУ»: данные собраны на дату 2026-09-16; всё позже этой даты отсечено.
+Правило: не используй знания о событиях после этой даты, даже если они тебе известны. Оценивай только по данным ниже.
+Отсечено по as_of: 0 (из них без даты: 0).
+Полные тексты статей не загружались (в них могли быть правки после даты as_of).
+================================================================
+ПАСПОРТ ПРОГНОЗА
+forecast_question: Одобрит ли FDA заявку BLA на INO-3107 (рецидивирующий респираторный папилломатоз, компания Inovio) до 2026-11-15?
+resolution_criterion: ДА, если FDA одобрила заявку BLA на INO-3107 по любому пути, включая ускоренный, после даты среза и не позже 2026-11-15 включительно. Иначе НЕТ: письмо об отказе (complete response letter), перенос решения за 2026-11-15 или отсутствие решения к этой дате. Источник проверки: письмо об одобрении или список одобрений FDA; вторично пресс-релиз и форма 8-K Inovio на sec.gov.
+deadline: 2026-11-15
+geography: США; источники на английском языке
+subject: Inovio INO-3107 FDA
+verification_source: FDA (письмо об одобрении, список одобрений); вторично пресс-релиз и 8-K Inovio на sec.gov
+
+================================================================
+ДИНАМИКА ТЕМ ПО МЕСЯЦАМ (подсчёт скриптом по заголовкам публикаций; не по текстам)
+Период: 2025-12-20 … 2026-09-16; половины делятся по дате 2026-05-04.
+Публикация может входить в несколько тем; повторы одного сюжета не склеены, число публикаций не равно числу сюжетов. Доля считается от всех собранных публикаций за ту же половину периода.
+Без даты: 0; вне периода: 0.
+Тема | 2025-12 | 2026-01 | 2026-02 | 2026-03 | 2026-04 | 2026-05 | 2026-06 | 2026-07 | 2026-08 | 2026-09 | 1-я половина (шт., доля) | 2-я половина (шт., доля) | пометка
+Регуляторный процесс | 2 | 0 | 1 | 3 | 0 | 1 | 0 | 1 | 2 | 3 | 6, 60.0% | 7, 28.0% | 
+Данные и эффективность | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0, 0.0% | 1, 4.0% | мало данных
+Компания и финансы | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 5 | 8 | 0 | 2, 20.0% | 14, 56.0% | 
+Заболевание и лечение | 0 | 1 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4, 40.0% | 0, 0.0% | мало данных
+Всего публикаций | 2 | 1 | 2 | 5 | 0 | 4 | 0 | 6 | 11 | 4 | 10 | 25 |
+Оговорка: данные собраны Google News окнами по датам, GDELT и RSS. RSS отдаёт только свежие записи, поэтому рост в последних месяцах может быть эффектом источников. Для выводов о росте сравнивай доли, а не только штуки, и не делай вывода при пометке «мало данных».
+
+================================================================
+СЛОВАРЬ ТЕМ: ЧАСТЫЕ СЛОВА В СОБЫТИЯХ БЕЗ ТЕМЫ «Прочее» (служебный блок для настройки паспорта; событий без темы: 5; слово считается один раз на событие)
+Слова: pharmaceuticals (2)
+
+================================================================
+ЗАПРОСЫ, ПО КОТОРЫМ СОБРАНЫ ДАННЫЕ
+- широкий (en): ("Inovio" OR "INO-3107") | Google News: 26 (новых 26), GDELT: 6 (новых 6)
+- суть вопроса (en): ("INO-3107" OR "Inovio") (FDA OR BLA OR PDUFA OR "accelerated approval" OR "priority review" OR "complete response" OR "advisory committee") | Google News: 20 (новых 0), GDELT: 0 (новых 0)
+- заболевание (en): ("recurrent respiratory papillomatosis" OR "respiratory papillomatosis") (Inovio OR "INO-3107" OR FDA OR treatment OR trial) | Google News: 21 (новых 3), GDELT: 0 (новых 0)
+
+================================================================
+СТАТУС ДОПОЛНИТЕЛЬНЫХ ИСТОЧНИКОВ
+- EDGAR INO: ok: документов 13, с текстом 10
+
+================================================================
+ДОКУМЕНТЫ РЕГУЛЯТОРОВ И ОФИЦИАЛЬНЫЕ СТРАНИЦЫ (первоисточники; важнее пересказов в СМИ)
+- [EDGAR 2026-08-12 0001055726-26-000024] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 2.02 Results of Operations, 9.01 Financial Statements and Exhibits) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000105572626000024/ino-20260812.htm
+    Аннотация: Item 2.02 Results of Operations and Financial Condition. On August 12, 2026, Inovio Pharmaceuticals, Inc. (the “Company”) issued a press release announcing its financial results for the quarter ended June 30, 2026. A copy of this press release is furnished as Exhibit 99.1 hereto and is incorporated by reference herein. In accordance with General Instruction B.2 of Form 8-K, the information in this
+- [EDGAR 2026-08-12 0001055726-26-000023] INOVIO PHARMACEUTICALS, INC.: форма 10-Q (отчётный период по 2026-06-30) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000105572626000023/ino-20260630.htm
+- [EDGAR 2026-07-31 0001193125-26-326785] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 1.01 Material Definitive Agreement, 8.01 Other Events, 9.01 Financial Statements and Exhibits) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000119312526326785/d253972d8k.htm
+    Аннотация: Item 1.01 Entry into a Material Definitive Agreement. On July 29, 2026, Inovio Pharmaceuticals, Inc. (the “ Company ”) entered into an underwriting agreement (the “ Underwriting Agreement ”) with Piper Sandler & Co., as underwriter (the “ Underwriter ”), relating to the issuance and sale by the Company in a public offering of (i) 21,052,632 shares (the “ Shares ”) of the Company’s common stock, pa
+- [EDGAR 2026-07-29 0001193125-26-323628] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 2.02 Results of Operations) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000119312526323628/d158934d8k.htm
+    Аннотация: Item 2.02 Results of Operations and Financial Condition. Inovio Pharmaceuticals, Inc. (the “Company”) is providing the following financial information. As of June 30, 2026, the Company estimates that its cash and cash equivalents were approximately $36.7 million. The cash and cash equivalents information above is based on preliminary unaudited information and management estimates for the quarter e
+- [EDGAR 2026-05-20 0001193125-26-232524] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 5.03, 5.07, 9.01 Financial Statements and Exhibits) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000119312526232524/d138309d8k.htm
+    Аннотация: Item 5.03 Amendments to Articles of Incorporation or Bylaws; Change in Fiscal Year. On May 19, 2026, the board of directors (the “ Board ”) of Inovio Pharmaceuticals, Inc. (the “ Company ”) approved an amendment to the Company’s Amended and Restated bylaws (the “ Bylaws Amendment ”) effective immediately to further enhance the Company’s corporate governance practices by, among other things, (i) cl
+- [EDGAR 2026-05-13 0001055726-26-000019] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 2.02 Results of Operations, 9.01 Financial Statements and Exhibits) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000105572626000019/ino-20260513.htm
+    Аннотация: Item 2.02 Results of Operations and Financial Condition. On May 13, 2026, Inovio Pharmaceuticals, Inc. (the “Company”) issued a press release announcing its financial results for the quarter ended March 31, 2026. A copy of this press release is furnished as Exhibit 99.1 hereto and is incorporated by reference herein. In accordance with General Instruction B.2 of Form 8-K, the information in this I
+- [EDGAR 2026-05-13 0001055726-26-000018] INOVIO PHARMACEUTICALS, INC.: форма 10-Q (отчётный период по 2026-03-31) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000105572626000018/ino-20260331.htm
+- [EDGAR 2026-04-06 0001193125-26-142885] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 1.01 Material Definitive Agreement, 8.01 Other Events, 9.01 Financial Statements and Exhibits) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000119312526142885/d137120d8k.htm
+    Аннотация: Item 1.01 Entry into a Material Definitive Agreement. On April 2, 2026, Inovio Pharmaceuticals, Inc. (the “ Company ”) entered into an underwriting agreement (the “ Underwriting Agreement ”) with Piper Sandler & Co., as representative of the several underwriters named therein (collectively, the “ Underwriters ”), relating to the issuance and sale by the Company in a public offering of 12,500,000 s
+- [EDGAR 2026-04-02 0001193125-26-138870] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 8.01 Other Events) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000119312526138870/d107839d8k.htm
+    Аннотация: Item 8.01. Other Events. On April 1, 2026 Inovio Pharmaceuticals, Inc. (the “Company”) notified Oppenheimer & Co. Inc. (the “Sales Agent”) that it was suspending and terminating the prospectus, dated August 13, 2024 (the “ATM Prospectus”), related to the sales agreement (the “Sales Agreement”) that the Company entered into with the Sales Agent on August 13, 2024 and pursuant to which the Company m
+- [EDGAR 2026-03-12 0001055726-26-000009] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 2.02 Results of Operations, 9.01 Financial Statements and Exhibits) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000105572626000009/ino-20260312.htm
+    Аннотация: Item 2.02 Results of Operations and Financial Condition. On March 12, 2026, Inovio Pharmaceuticals, Inc. (the “ Company ”) issued a press release announcing its financial results for the quarter and full year ended December 31, 2025. A copy of this press release is furnished as Exhibit 99.1 hereto and is incorporated by reference herein. In accordance with General Instruction B.2 of Form 8-K, the 
+- [EDGAR 2026-03-12 0001055726-26-000008] INOVIO PHARMACEUTICALS, INC.: форма 10-K (отчётный период по 2025-12-31) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000105572626000008/ino-20251231.htm
+- [EDGAR 2026-01-27 0001193125-26-024431] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 1.01 Material Definitive Agreement, 3.03, 9.01 Financial Statements and Exhibits) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000119312526024431/d63939d8k.htm
+    Аннотация: Item 1.01 Entry into a Material Definitive Agreement. On January 27, 2026, Inovio Pharmaceuticals, Inc. (the “Company”) amended each of its outstanding Series A warrants issued on July 7, 2025 (the “Series A Warrants”) to extend the expiration date of each outstanding Series A Warrant to 5:00 p.m. New York City time on March 31, 2026 (the “Amendment”). The Series A Warrants were issued in the Comp
+- [EDGAR 2025-12-29 0001193125-25-332322] INOVIO PHARMACEUTICALS, INC.: форма 8-K (пункты: 7.01 Regulation FD Disclosure, 8.01 Other Events, 9.01 Financial Statements and Exhibits) (SEC EDGAR, INOVIO PHARMACEUTICALS, INC.)
+    https://www.sec.gov/Archives/edgar/data/1055726/000119312525332322/d78035d8k.htm
+    Аннотация: Item 7.01 Regulation FD Disclosure. As described in Item 8.01 below, on December 29, 2025, Inovio Pharmaceuticals, Inc. (the “ Company ”) issued a press release announcing that the U.S. Food and Drug Administration (the “ FDA ”) has accepted the Company’s Biologic License Application (“ BLA ”) for INO-3107, an investigational immunotherapy for the treatment of recurrent respiratory papillomatosis 
+
+================================================================
+СОБЫТИЯ ИЗ НОВОСТЕЙ (период 270 дн.; показано 31 из 31: до 12 на тему по числу источников и все события из блока достаточности; остальные есть в JSON-отчёте)
+
+=== ТЕМА: Регуляторный процесс (показано 12 из 12) ===
+
+[E30] 2025-12-30 | источников: 1 | публикаций: 1
+  Заголовок: Inovio announces U.S. FDA accepted BLA for INO-3107
+  Источники: Yahoo Finance
+
+[E31] 2025-12-30 | источников: 1 | публикаций: 1
+  Заголовок: Inovio stock plummets 25% after FDA denies accelerated review for lead drug candidate
+  Источники: The Business Journals
+  Числа в заголовках: 25%
+
+[E27] 2026-02-26 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Pharmaceuticals Spotlights INO-3107 BLA Acceptance, FDA Talks Ahead of Oct. 30 PDUFA Date
+  Источники: Yahoo Finance
+
+[E24] 2026-03-13 | источников: 1 | публикаций: 1
+  Заголовок: Inovio trims team as trouble brews at FDA for rare disease candidate
+  Источники: Fierce Biotech
+
+[E25] 2026-03-13 | источников: 1 | публикаций: 1
+  Заголовок: Inovio cut 16% of workforce over the past year as FDA decision looms on drug application
+  Источники: The Business Journals
+  Числа в заголовках: 16%
+
+[E23] 2026-03-17 | источников: 1 | публикаций: 1
+  Заголовок: FDA approves treatment targeting recurrent respiratory papillomatosis
+  Источники: KPLC 7 News
+
+[E18] 2026-05-25 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Pharmaceuticals Shareholders Back Board as INO-3107 FDA Review Advances
+  Источники: Yahoo Finance
+
+[E16] 2026-07-30 | источников: 1 | публикаций: 1
+  Заголовок: Inovio raises USD 20m ahead of make-or-break FDA decision on INO-3107
+  Источники: AllSci
+
+[E09] 2026-08-16 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Stock Jumps As Jefferies Upgrade Bets On FDA Decision
+  Источники: StocksToTrade
+
+[E06] 2026-08-25 | источников: 1 | публикаций: 1
+  Заголовок: Inovio: The Final Countdown To A Binary FDA Decision
+  Источники: Seeking Alpha
+
+[E03] 2026-09-10 … 2026-09-11 | источников: 1 | публикаций: 2
+  Заголовок: Inovio Pharmaceuticals Nears Oct. 30 FDA Decision for INO-3107 in RRP
+  Другие заголовки: Inovio Nears FDA Decision on INO-3107 as Oct. 30 PDUFA Date Looms
+  Источники: Yahoo Finance
+
+[E04] 2026-09-11 | источников: 1 | публикаций: 1
+  Заголовок: Inovio at H.C. Wainwright conference: FDA review and launch loom
+  Источники: Investing.com
+
+
+=== ТЕМА: Данные и эффективность (показано 1 из 1) ===
+
+[E21] 2026-05-10 | источников: 1 | публикаций: 1
+  Заголовок: Is Inovio (INO) Turning Fresh DNA Medicine Data Into a More Coherent Investment Story?
+  Источники: Simply Wall St
+
+
+=== ТЕМА: Компания и финансы (показано 11 из 11) ===
+
+[E28] 2026-02-23 | источников: 1 | публикаций: 1
+  Заголовок: Is Inovio Pharmaceuticals Stock Going to $0?
+  Источники: The Motley Fool
+  Числа в заголовках: $0
+
+[E20] 2026-05-13 | источников: 1 | публикаций: 1
+  Заголовок: INOVIO Reports First Quarter 2026 Financial Results and Recent Business Highlights
+  Источники: Yahoo Finance
+
+[E01] 2026-07-29 … 2026-07-30 | источников: 2 | публикаций: 3
+  Заголовок: INOVIO Announces Proposed Public Offering
+  Другие заголовки: INOVIO Announces Pricing of $20.0 Million Public Offering | INOVIO Announces Pricing of $20 . 0 Million Public Offering
+  Источники: PR Newswire, prnewswire.com
+  Числа в заголовках: $20.0 Million; $20; 0 Million
+  Ссылка: https://www.prnewswire.com/news-releases/inovio-announces-pricing-of-20-0-million-public-offering-302838434.html
+
+[E17] 2026-07-30 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Stock Falls 21% After Hours: Here's What's Going On
+  Источники: TradingView
+  Числа в заголовках: 21%
+
+[E15] 2026-07-31 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Pharmaceuticals Secures $18.3 Million Stock-and-Warrant Offering With Piper Sandler
+  Источники: TradingView
+  Числа в заголовках: $18.3 Million
+
+[E02] 2026-08-12 … 2026-08-13 | источников: 2 | публикаций: 2
+  Заголовок: Inovio Pharmaceuticals ( NASDAQ : INO ) Releases Quarterly Earnings Results , Beats Expectations By $0 . 15 EPS
+  Другие заголовки: Inovio Pharmaceuticals ( NASDAQ : INO ) Announces Earnings Results , Beats Estimates By $0 . 15 EPS
+  Источники: tickerreport.com, themarketsdaily.com
+  Числа в заголовках: $0
+  Ссылка: https://www.tickerreport.com/banking-finance/13540764/inovio-pharmaceuticals-nasdaqino-releases-quarterly-earnings-results-beats-expectations-by-0-15-eps.html
+
+[E11] 2026-08-12 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Pharmaceuticals Q2 Earnings Call Highlights
+  Источники: Yahoo Finance
+
+[E12] 2026-08-12 | источников: 1 | публикаций: 1
+  Заголовок: INOVIO Reports Second Quarter 2026 Financial Results and Recent Business Highlights
+  Источники: PR Newswire
+
+[E13] 2026-08-12 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Pharmaceuticals, Inc. Q2 2026 Earnings Call Summary
+  Источники: Yahoo Finance
+
+[E10] 2026-08-13 | источников: 1 | публикаций: 1
+  Заголовок: Inovio ( INO ) Q2 2026 Earnings Call Transcript
+  Источники: fool.com
+  Ссылка: https://www.fool.com/earnings/call-transcripts/2026/08/12/inovio-ino-q2-2026-earnings-call-transcript/?source=iedfolrf0000001
+
+[E07] 2026-08-24 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Pharmaceuticals Inc. stock outperforms competitors on strong trading day
+  Источники: MarketWatch
+
+
+=== ТЕМА: Заболевание и лечение (показано 2 из 2) ===
+
+[E29] 2026-01-29 | источников: 1 | публикаций: 1
+  Заголовок: First-Ever Disease-Specific Immunotherapy for Recurrent Respiratory Papillomatosis Available at Johns Hopkins
+  Источники: Johns Hopkins Medicine
+
+[E26] 2026-03-02 | источников: 1 | публикаций: 1
+  Заголовок: HPV genotype as a predictor of bevacizumab treatment response in recurrent respiratory papillomatosis patients
+  Источники: EurekAlert!
+
+
+=== ТЕМА: Прочее (показано 5 из 5) ===
+
+[E22] 2026-03-27 | источников: 1 | публикаций: 1
+  Заголовок: Deadline Alert: Inovio Pharmaceuticals, Inc. (INO)
+  Источники: GlobeNewswire
+
+[E19] 2026-05-21 | источников: 1 | публикаций: 1
+  Заголовок: Positive Topline Results from a Phase 3 Trial for VGX-3100 in Cervical Dysplasia Patients Announced by ApolloBio, INOVIO's Partner in China
+  Источники: PR Newswire
+
+[E14] 2026-08-06 | источников: 1 | публикаций: 1
+  Заголовок: Inovio Pharmaceutical ( INO ) Overweight Rating Reiterated at Piper Sandler
+  Источники: dailypolitical.com
+  Ссылка: https://www.dailypolitical.com/2026/08/05/inovio-pharmaceuticals-ino-overweight-rating-reiterated-at-piper-sandler.html
+
+[E08] 2026-08-17 | источников: 1 | публикаций: 1
+  Заголовок: Wall Street Zen Upgrades Inovio Pharmaceuticals ( NASDAQ : INO ) to Hold
+  Источники: themarketsdaily.com
+  Ссылка: https://www.themarketsdaily.com/2026/08/17/wall-street-zen-upgrades-inovio-pharmaceuticals-nasdaqino-to-hold.html
+
+[E05] 2026-09-08 | источников: 1 | публикаций: 1
+  Заголовок: INOVIO Steps Up Investor Outreach at New York Conferences
+  Источники: MyChesCo
+
